@@ -120,7 +120,7 @@
 :root .bp-opt[data-active] { background: var(--c-sunken); }
 :root .bp-opt[aria-selected="true"] { background: var(--c-selected); font-weight: 800; }
 :root .bp-scrim { position: fixed; inset: 0; z-index: var(--z-overlay, 60); background: rgba(7,27,60,.45); }
-:root .bp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-panel, 61); max-height: 92vh; display: flex; flex-direction: column; background: var(--c-surface); border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+:root .bp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-panel, 61); max-height: 92vh; display: flex; flex-direction: column; background: var(--c-surface); border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); }
 :root .bp-sheet[data-full] { height: 92vh; }
 :root .bp-sheet-grip { display: flex; justify-content: center; padding: 10px 0 4px; }
 :root .bp-sheet-grip::before { content: ""; width: 40px; height: 5px; border-radius: 999px; background: var(--c-border); }
@@ -163,7 +163,7 @@
 :root .bp-pager .bp-btn:disabled { opacity: .45; }
 :root .bp-pager-count { flex: 1; text-align: center; font-size: 15px; font-weight: 600; color: var(--c-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 599px), (max-height: 479px) and (pointer: coarse) { /* phones only, same rule as useIsPhone */
-  :root .bp-dialog, :root .bp-dialog[data-size] { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-height: 92vh; max-height: 92dvh; border: 0; border-radius: 22px 22px 0 0; animation: bp-sheet-in var(--dur-sheet, 300ms) var(--bp-ease-out, cubic-bezier(.2,.8,.2,1)); }
+  :root .bp-dialog, :root .bp-dialog[data-size] { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-height: 92vh; max-height: 92dvh; border: 0; border-radius: 20px 20px 0 0; animation: bp-sheet-in var(--dur-sheet, 300ms) var(--bp-ease-out, cubic-bezier(.2,.8,.2,1)); }
   /* v1.44: the same sheet as Sheet and SlideOver: grip, one-line header, the body scrolls, the footer stays above the home bar. */
   :root .bp-dialog-grip { display: flex; }
   :root .bp-dialog-head { padding: 4px 8px 8px 16px; font-size: var(--fs-section, 20px); }
@@ -193,7 +193,7 @@
 :root .toast { position: relative; overflow: hidden; background: var(--c-navy); color: #fff; border-radius: 16px; min-height: 68px; padding: 10px 6px 12px 12px; animation: bp-toast-up .22s var(--bp-ease-out, ease-out); }
 :root[data-theme="dark"] .toast { box-shadow: 0 0 0 1px var(--c-border); }
 @keyframes bp-toast-up { from { opacity: 0; transform: translateY(16px); } }
-:root .toast .toast-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--identity-3, #0a3170); color: var(--c-action); }
+:root .toast .toast-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--identity-3, #0a3170); color: var(--c-action); }
 :root .toast .toast-title { color: #fff; font-size: 17px; font-weight: 800; }
 :root .toast .toast-detail, :root .toast .toast-ref, :root .toast .toast-link { color: #fff; }
 :root .toast .toast-action { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 0; background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; font-weight: 800; }
@@ -216,7 +216,7 @@
 :root .bp-banner[data-tone="warn"] { --bt: var(--v-warn, #ad6200); --bt-tint: var(--v-warn-tint); }
 :root .bp-banner[data-tone="crit"] { --bt: var(--v-crit, #c53b43); --bt-tint: var(--v-crit-tint); }
 :root .bp-banner[data-tone="info"] { --bt: var(--v-info, #2a6fda); --bt-tint: var(--v-info-tint); }
-:root .bp-banner-icon { grid-row: 1; width: 34px; height: 34px; border-radius: 11px; background: var(--bt-tint); color: var(--bt); display: flex; align-items: center; justify-content: center; }
+:root .bp-banner-icon { grid-row: 1; width: 34px; height: 34px; border-radius: 8px; background: var(--bt-tint); color: var(--bt); display: flex; align-items: center; justify-content: center; }
 :root .bp-banner-text { grid-row: 1; min-width: 0; }
 :root .bp-banner-title { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.3; color: var(--c-ink); }
 :root .bp-banner[data-tone="crit"] .bp-banner-title { color: var(--bt); }
@@ -410,14 +410,14 @@
 
 /* ── Lane board (v1.21): status lanes declared per page in the app manifest ── */
 :root .bp-lanes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 16px; align-items: start; overflow-x: auto; }
-:root .bp-lane { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 22px; background: var(--c-sunken); }
-:root .bp-lane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--c-surface); color: var(--c-navy); font-size: 16px; font-weight: 900; }
+:root .bp-lane { display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 24px; background: var(--c-sunken); }
+:root .bp-lane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--c-surface); color: var(--c-navy); font-size: 16px; font-weight: 900; }
 :root .bp-lane-head[data-tone="attention"] { background: var(--table-head); color: #fff; }
 :root .bp-lane-head[data-tone="waiting"] { background: var(--c-selected); }
 :root .bp-lane-head[data-tone="ready"] { background: var(--v-pos-tint); color: var(--v-pos); }
 :root[data-theme="dark"] .bp-lane-head { color: #fff; }
 :root .bp-lane-head .bp-count { background: var(--c-surface); color: var(--c-navy); }
-:root .bp-lane-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-ink); }
+:root .bp-lane-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-ink); }
 :root .bp-lane-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 :root .bp-lane-card-title { font-size: 17px; font-weight: 900; color: var(--c-ink); text-decoration: none; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-family: inherit; min-height: 24px; }
 :root .bp-lane-card-title:hover { text-decoration: underline; }

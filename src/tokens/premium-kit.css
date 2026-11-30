@@ -130,7 +130,7 @@
 :root .bp-pk-pop { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 999px; background: var(--pk-pos-bg); color: var(--pk-pos); animation: bp-pk-pop 420ms cubic-bezier(.34, 1.56, .64, 1) both; }
 @keyframes bp-pk-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-:root .bp-pk-note { width: 100%; border-radius: 16px; background: var(--pk-pos-tint); padding: 12px; }
+:root .bp-pk-note { width: 100%; border-radius: 16px; background: var(--pk-pos-tint); padding: 16px; }
 :root .bp-pk-note > .title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--c-ink); }
 :root .bp-pk-note .tick { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 999px; background: var(--pk-pos-solid); color: var(--pk-on-hero); }
 :root .bp-pk-note > .why { margin: 4px 0 0; padding-left: 32px; font-size: 15px; color: var(--c-muted); }
