@@ -135,11 +135,11 @@
 :root .bp-menu-item .bp-menu-hint { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--c-muted); }
 
 /* ── Dialog sizes, side panel v2 ───────────────────────────────── */
-:root .bp-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); display: flex; flex-direction: column; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 18px; box-shadow: 0 24px 60px rgba(7,27,60,.22); }
+:root .bp-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); display: flex; flex-direction: column; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 20px; box-shadow: 0 24px 60px rgba(7,27,60,.22); }
 :root .bp-dialog[data-size="sm"] { width: min(400px, calc(100vw - 32px)); }
 :root .bp-dialog-head { display: flex; align-items: center; padding: 18px 12px 6px 24px; font-size: 22px; font-weight: 800; color: var(--c-ink); }
 :root .bp-dialog-body { padding: 6px 24px 20px; overflow: auto; display: flex; flex-direction: column; gap: 16px; }
-:root .bp-dialog-foot, :root .bp-panel-foot { display: flex; align-items: center; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--c-border); }
+:root .bp-dialog-foot, :root .bp-panel-foot { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--c-border); }
 :root .bp-dialog-foot { justify-content: flex-end; }
 :root .bp-panel-id { font-size: 15px; font-weight: 700; color: var(--c-muted); }
 :root .bp-panel-facts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--c-muted); }
