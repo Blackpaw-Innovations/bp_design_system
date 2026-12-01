@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./conformance": "./conformance/experience-rules.json",
     "./conformance/playwright": "./conformance/playwright.mjs",
+    "./kit": "./src/kit/index.tsx",
     "./tokens": "./src/tokens/index.css",
     "./spotlight.css": "./src/tokens/spotlight.css",
     "./tailwind": "./tailwind.preset.js",
