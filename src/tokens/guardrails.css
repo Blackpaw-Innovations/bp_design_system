@@ -167,7 +167,7 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 /* ── 6 · Buttons: one recipe for every vertical ─────────────── */
 :root .bp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 0 20px; border-radius: 14px; border: 1.5px solid transparent;
+  min-height: 44px; padding: 0 20px; border-radius: 12px; border: 1.5px solid transparent;
   font: 700 16px/1 var(--g-font); letter-spacing: 0; text-transform: none; text-decoration: none;
   white-space: nowrap; cursor: pointer; transition: background .15s, color .15s, transform .1s;
 }
