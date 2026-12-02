@@ -25,6 +25,7 @@
     "check:stars": "node scripts/check-stars.mts",
     "check:patterns": "node scripts/check-patterns.mts",
     "check:documents": "node scripts/check-documents.mts",
+    "check:print-pdf": "node scripts/check-print-pdf.mjs",
     "check:error-reporting": "node scripts/check-error-reporting.mts",
     "check:types": "tsc -p tsconfig.json"
   },
