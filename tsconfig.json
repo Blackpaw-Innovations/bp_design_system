@@ -12,5 +12,5 @@
     "target": "es2022",
     "lib": ["es2022", "dom", "dom.iterable"]
   },
-  "files": ["src/index.ts"]
+  "files": ["src/index.ts", "src/lib/exportSheet.ts"]
 }

@@ -13,6 +13,7 @@
     "./tokens": "./src/tokens/index.css",
     "./spotlight.css": "./src/tokens/spotlight.css",
     "./tailwind": "./tailwind.preset.js",
+    "./export-sheet": "./src/lib/exportSheet.ts",
     "./assets/*": "./src/assets/*"
   },
   "scripts": {
@@ -27,7 +28,8 @@
     "check:documents": "node scripts/check-documents.mts",
     "check:print-pdf": "node scripts/check-print-pdf.mjs",
     "check:error-reporting": "node scripts/check-error-reporting.mts",
-    "check:types": "tsc -p tsconfig.json"
+    "check:types": "tsc -p tsconfig.json",
+    "check:export-sheet": "node scripts/check-export-sheet.mts && python3 scripts/check_export_sheet.py"
   },
   "files": [
     "src",

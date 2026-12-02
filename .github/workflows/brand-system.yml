@@ -27,6 +27,8 @@ jobs:
       - run: npm run check:experience
       - run: npm run check:error-reporting
       - run: npm run check:patterns
+      # exportSheet round trip: Node writes an .xlsx, openpyxl opens it (v1.54.0).
+      - run: pip install --quiet openpyxl==3.1.5 && npm run check:export-sheet
       # Consumers compile src from source with noUnusedLocals; an unused import breaks their tsc -b (v1.40.0, Check in Feedback.tsx).
       - run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
       - run: npm run check:types
