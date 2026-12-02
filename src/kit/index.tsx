@@ -22,9 +22,10 @@ import { useOwnTitle } from '../lib/barTitle'
 
 export type { RenderLink }
 
-/** The page body: padding, 20 px between blocks, and the app shell's page-enter animation hook (`hq-page-enter`). */
-export function Page({ children }: { children: ReactNode }) {
-  return <div className="bp-kit-page hq-page-enter">{children}</div>
+/** The page body: padding, 20 px between blocks, and the app shell's page-enter animation hook (`hq-page-enter`).
+ *  `flow`: plain block flow with no gap, for pages whose blocks set their own spacing (mb-*, space-y-*). */
+export function Page({ children, flow }: { children: ReactNode; flow?: boolean }) {
+  return <div className="bp-kit-page hq-page-enter" data-flow={flow || undefined}>{children}</div>
 }
 
 export interface Crumb { label: string; href?: string }
@@ -127,12 +128,12 @@ export function PickTable<T>({ noun, actions, ...table }: Omit<DataTableProps<T>
 /** The slice of a react-query result Loaded reads (no dependency on react-query itself). */
 export interface LoadedQuery<T> { data?: T; isLoading: boolean; isError: boolean; isFetching?: boolean; error?: unknown; refetch: () => unknown }
 
-const bar = (h: number, w: string | number = '100%', r?: number) => <div style={{ height: h, width: w, borderRadius: r }}><Skeleton className="h-full w-full" /></div>
+const bar = (h: number, w: string | number = '100%', r?: number) => <div style={{ height: h, width: w, borderRadius: r, overflow: r ? 'hidden' : undefined }}><Skeleton className="h-full w-full" /></div>
 
 function LoadingShape({ skeleton }: { skeleton: 'list' | 'table' | 'cards' | 'detail' }) {
   if (skeleton === 'list') return <div className="bp-kit-load" aria-busy="true" aria-label="Loading">{[1, 2, 3].map((n) => <ListItemSkeleton key={n} />)}</div>
   if (skeleton === 'cards') return <div className="bp-kit-load-cards" aria-busy="true" aria-label="Loading">{[1, 2, 3, 4].map((n) => <Fragment key={n}>{bar(112, '100%', 16)}</Fragment>)}</div>
-  if (skeleton === 'detail') return <div className="bp-kit-load-stack" aria-busy="true" aria-label="Loading">{bar(32, 256)}{bar(160, '100%', 16)}{bar(224, '100%', 16)}</div>
+  if (skeleton === 'detail') return <div className="bp-kit-load-stack" data-detail aria-busy="true" aria-label="Loading">{bar(32, 256)}{bar(160, '100%', 16)}{bar(224, '100%', 16)}</div>
   return <div className="bp-kit-load bp-kit-load-stack" aria-busy="true" aria-label="Loading">{bar(20, 160)}{[1, 2, 3, 4, 5, 6].map((n) => <Fragment key={n}>{bar(40)}</Fragment>)}</div>
 }
 
@@ -143,8 +144,9 @@ function LoadingShape({ skeleton }: { skeleton: 'list' | 'table' | 'cards' | 'de
  * - Data already on screen stays when a background refresh fails, with the error above it, so a flaky connection
  *   never blanks a list someone is working from.
  * - `isEmpty` + `empty` show a plain empty card instead of an empty list.
+ * - `block`: the content sits in one block box (a single child of the parent's flex/grid gap), not spread into it.
  */
-export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'list', errorView }: {
+export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'list', errorView, block }: {
   query: LoadedQuery<T>
   what: string
   children: (data: T) => ReactNode
@@ -152,6 +154,7 @@ export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'l
   empty?: { title: string; description?: string; action?: { label: string; onClick: () => void } }
   skeleton?: 'list' | 'table' | 'cards' | 'detail'
   errorView?: (error: unknown, retry: () => void, stale: boolean) => ReactNode
+  block?: boolean
 }) {
   const retry = () => void query.refetch()
   if (query.isLoading || (query.data === undefined && !query.isError)) return <LoadingShape skeleton={skeleton} />
@@ -161,7 +164,7 @@ export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'l
   const data = query.data
   if (empty && isEmpty?.(data)) return <EmptyState size="card" title={empty.title} description={empty.description} action={empty.action} />
   return (
-    <div className="bp-kit-loaded" aria-busy={query.isFetching || undefined}>
+    <div className="bp-kit-loaded" data-block={block || undefined} aria-busy={query.isFetching || undefined}>
       {query.isError && (errorView ? errorView(query.error, retry, true)
         : <ErrorState size="inline" title={`We couldn't refresh ${what}`} description="What is shown below is the last that loaded." onRetry={retry} />)}
       {children(data)}
