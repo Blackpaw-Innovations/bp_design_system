@@ -4,6 +4,7 @@
  */
 :root .bp-kit-page { display: flex; flex-direction: column; gap: 20px; padding: 24px 20px; }
 @media (min-width: 1024px) { :root .bp-kit-page { padding-left: 32px; padding-right: 32px; } }
+:root .bp-kit-page[data-flow] { display: block; }
 
 /* Breadcrumbs: sits 8 px closer to the card it names. */
 :root .bp-kit-crumbs { margin-bottom: -8px; }
@@ -50,6 +51,7 @@
 @media (min-width: 640px) { :root .bp-kit-load-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { :root .bp-kit-load-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 :root .bp-kit-loaded { display: contents; }
+:root .bp-kit-loaded[data-block] { display: block; }
 :root .bp-kit-loaded > .bp-state-inline { margin-bottom: 12px; }
 
 /* Section: heading + count + one action, 12 px above its content. */

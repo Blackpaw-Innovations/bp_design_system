@@ -22,9 +22,10 @@ import { useOwnTitle } from '../lib/barTitle'
 
 export type { RenderLink }
 
-/** The page body: padding, 20 px between blocks, and the app shell's page-enter animation hook (`hq-page-enter`). */
-export function Page({ children }: { children: ReactNode }) {
-  return <div className="bp-kit-page hq-page-enter">{children}</div>
+/** The page body: padding, 20 px between blocks, and the app shell's page-enter animation hook (`hq-page-enter`).
+ *  `flow`: plain block flow with no gap, for pages whose blocks set their own spacing (mb-*, space-y-*). */
+export function Page({ children, flow }: { children: ReactNode; flow?: boolean }) {
+  return <div className="bp-kit-page hq-page-enter" data-flow={flow || undefined}>{children}</div>
 }
 
 export interface Crumb { label: string; href?: string }
@@ -143,8 +144,9 @@ function LoadingShape({ skeleton }: { skeleton: 'list' | 'table' | 'cards' | 'de
  * - Data already on screen stays when a background refresh fails, with the error above it, so a flaky connection
  *   never blanks a list someone is working from.
  * - `isEmpty` + `empty` show a plain empty card instead of an empty list.
+ * - `block`: the content sits in one block box (a single child of the parent's flex/grid gap), not spread into it.
  */
-export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'list', errorView }: {
+export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'list', errorView, block }: {
   query: LoadedQuery<T>
   what: string
   children: (data: T) => ReactNode
@@ -152,6 +154,7 @@ export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'l
   empty?: { title: string; description?: string; action?: { label: string; onClick: () => void } }
   skeleton?: 'list' | 'table' | 'cards' | 'detail'
   errorView?: (error: unknown, retry: () => void, stale: boolean) => ReactNode
+  block?: boolean
 }) {
   const retry = () => void query.refetch()
   if (query.isLoading || (query.data === undefined && !query.isError)) return <LoadingShape skeleton={skeleton} />
@@ -161,7 +164,7 @@ export function Loaded<T>({ query, what, children, isEmpty, empty, skeleton = 'l
   const data = query.data
   if (empty && isEmpty?.(data)) return <EmptyState size="card" title={empty.title} description={empty.description} action={empty.action} />
   return (
-    <div className="bp-kit-loaded" aria-busy={query.isFetching || undefined}>
+    <div className="bp-kit-loaded" data-block={block || undefined} aria-busy={query.isFetching || undefined}>
       {query.isError && (errorView ? errorView(query.error, retry, true)
         : <ErrorState size="inline" title={`We couldn't refresh ${what}`} description="What is shown below is the last that loaded." onRetry={retry} />)}
       {children(data)}
