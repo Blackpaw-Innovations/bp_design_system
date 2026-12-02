@@ -656,8 +656,12 @@
   :root .bp-table tr:has(> td[data-select]) > td:nth-child(2) { grid-column: 1 / -1; padding-right: 48px; font-size: var(--fs-strong, 17px); font-weight: 800; }
   :root .bp-table tr:has(> td[data-select]) > td:nth-child(2)::before { content: none; }
   /* The card is the grid row, so the tint goes on the row: cell tints leave white gaps between the blocks. */
+  /* Row states paint the whole phone card, never each cell: a tinted cell has no padding here, so its text sat on the tint's edge. */
+  :root .bp-table tr[data-attention] { background: var(--row-attention); }
   :root .bp-table tr[data-selected] { background: var(--c-selected); }
-  :root .bp-table tr[data-selected] td { background: transparent; }
+  :root .bp-table tr:is([data-selected], [data-attention]) td { background: transparent; }
+  /* A long status chip wraps inside its half-width cell instead of running past the card. */
+  :root .bp-table td .chip { max-width: 100%; height: auto; min-height: 28px; padding-block: 4px; white-space: normal; line-height: 1.25; }
   :root .bp-table td[data-kind="money"], :root .bp-table td[data-kind="number"] { text-align: left; }
   /* Nothing is ever wider than the screen: the page cannot slide sideways under the thumb. */
   html, body { overflow-x: clip; }
