@@ -115,7 +115,7 @@
 :root .bp-pop { z-index: var(--z-popover, 62); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 14px; box-shadow: 0 12px 32px rgba(7,27,60,.14); overflow: hidden; }
 :root .bp-pop-search { padding: 8px; border-bottom: 1px solid var(--c-border); }
 :root .bp-pop-search > div { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--c-sunken); }
-:root .bp-pop-search input { flex: 1; border: 0; outline: 0; background: transparent; font: 600 16px Urbanist, sans-serif; color: var(--c-ink); }
+:root .bp-pop-search input { flex: 1; min-width: 0; height: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; appearance: none; background: transparent; font: 600 16px Urbanist, sans-serif; color: var(--c-ink); }
 :root .bp-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; font-size: 16px; font-weight: 600; color: var(--c-ink); cursor: pointer; }
 :root .bp-opt[data-active] { background: var(--c-sunken); }
 :root .bp-opt[aria-selected="true"] { background: var(--c-selected); font-weight: 800; }
