@@ -30,6 +30,10 @@ jobs:
       # Consumers compile src from source with noUnusedLocals; an unused import breaks their tsc -b (v1.40.0, Check in Feedback.tsx).
       - run: npm install --no-package-lock --ignore-scripts --no-audit --no-fund
       - run: npm run check:types
+      - run: npm run check:documents
+      # Real print: short + slightly long A4 to PDF, page count and footer position (v1.53.0).
+      - run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: npm run check:print-pdf
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
