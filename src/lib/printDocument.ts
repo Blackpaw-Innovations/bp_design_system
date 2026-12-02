@@ -2,8 +2,7 @@
 // hakiqa-connect src/framework/printDocument.ts so every Hakiqa app and
 // vertical prints Receipts, Invoices, Quotes, Delivery notes, Statements and
 // Goods received notes with ONE layout. Framework-free (no React). Fonts and
-// the Hakiqa promo icon load from the host app's own origin
-// (`${assetBase}/fonts/google-sans/*.ttf`, `${assetBase}/brand/hakiqa-favicon.svg`),
+// load from the host app's own origin (`${assetBase}/fonts/google-sans/*.ttf`),
 // so each app ships those files in its public/ folder.
 //
 // Original note (Connect Phase 7): the shared print/PDF mechanism behind Receipt, Job Close Report, and
@@ -102,7 +101,7 @@ export interface DocumentBranding {
   email?: string;
   footer?: string;
   accent?: string;
-  /** The "Generated with Hakiqa · hakiqa.com" promo line + Haki icon --
+  /** The "Generated with Hakiqa · hakiqa.com" promo line (text only: a linked image prints as an empty box when the asset path is off) --
    * on by default (every tenant's document carries this as marketing),
    * removable only as a paid premium toggle. Undefined/true = shown. */
   showPromo?: boolean;
@@ -174,7 +173,7 @@ function paperStyle(paper: DocumentPaper = "a4") {
   @page { size: A4 landscape; }
   .page { max-width: 1120px; }`;
   if (paper === "roll80") return `
-  @page { size: 80mm 297mm; margin: 0; } /* ponytail: Chrome ignores "auto" height; long receipts continue on a 2nd slip, the till driver trims the roll */
+  @page { size: 80mm 297mm; margin: 0; } /* fallback only: ROLL_FIT below measures the slip and sets the real height (Chrome ignores "auto") */
   body { font-size: 11px; padding: 12px 8px; }
   .page { max-width: 302px; padding: 4mm; }
   .doc-accent-stripe { display: none; }
@@ -289,7 +288,6 @@ function documentStyle(accent: string, base = '', paper?: DocumentPaper, inkSave
   .doc-note { margin-top: 16px; font-size: 10.5px; color: #6b7280; } /* allow-raw-color: print output is theme-invariant by design (isolated iframe stylesheet, no access to the app's CSS custom properties) */
   .doc-footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid #e5e7eb; font-size: 10px; color: #6b7280; text-align: center; line-height: 1.7; } /* allow-raw-color: print output is theme-invariant by design (isolated iframe stylesheet, no access to the app's CSS custom properties) */
   .doc-promo { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .doc-promo img { height: 22px; width: 22px; object-fit: contain; }
   .doc-promo span { font-size: 10.5px; color: #9ca3af; } /* allow-raw-color: print output is theme-invariant by design (isolated iframe stylesheet, no access to the app's CSS custom properties) */
   .doc-promo strong { color: #6b7280; } /* allow-raw-color: print output is theme-invariant by design (isolated iframe stylesheet, no access to the app's CSS custom properties) */
   .doc-sign { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-top: 28px; break-inside: avoid; break-before: avoid; }
@@ -402,7 +400,7 @@ export function buildDocumentHtml(opts: {
     !opts.billedTo && opts.branding.address ? opts.branding.address : "",
     !opts.billedTo ? [opts.branding.phone, opts.branding.email].filter(Boolean).join(" · ") : "",
     opts.branding.footer,
-    opts.generatedNote ?? `Generated ${new Date().toLocaleString("en-KE")}`,
+    opts.generatedNote ?? `Generated ${documentStamp()}`,
   ].filter(Boolean).map((line) => escapeDoc(line));
   // Height the repeating footer needs on paper: 3 mm rule gap, 4.5 mm per 10px line, 8 mm for the promo row, 1 mm slack.
   const footerMm = Math.ceil(3 + footerLines.length * 4.5 + (opts.branding.showPromo === false ? 0 : 8) + 1);
@@ -422,7 +420,7 @@ export function buildDocumentHtml(opts: {
             ${opts.branding.kraPin ? `<div class="doc-brand-legal">KRA PIN ${escapeDoc(opts.branding.kraPin)}</div>` : ""}
           </div>
         </div>
-        <div class="doc-sub">${escapeDoc(opts.title)}</div>
+        ${opts.title.trim().toLowerCase() === opts.docType.trim().toLowerCase() ? "" : `<div class="doc-sub">${escapeDoc(opts.title)}</div>`}
       </div>
       <div>
         <div class="doc-title">${titleRest ? `${escapeDoc(titleRest)} ` : ""}<span class="accent">${escapeDoc(titleLast)}</span></div>
@@ -437,12 +435,17 @@ export function buildDocumentHtml(opts: {
     <div class="doc-footer">
       ${footerLines.join("<br/>")}
       ${opts.branding.showPromo === false ? "" : `<div class="doc-promo">
-        <img src="${opts.assetBase ?? ''}/brand/hakiqa-favicon.svg" alt="" />
         <span>Generated with <a href="https://hakiqa.com/" target="_blank" rel="noopener noreferrer"><strong>Hakiqa</strong></a> · hakiqa.com</span>
       </div>`}
     </div>
-  </div></td></tr></tbody></table></body></html>`;
+  </div></td></tr></tbody></table>${opts.paper === "roll80" ? ROLL_FIT : ""}</body></html>`;
 }
+
+// Thermal slips: size the paper to the printed content, so an 80 mm receipt is not followed by blank roll. Measured
+// as the .page box (302 px = 80 mm wide on screen and paper, footer inside it) plus the two 4 mm frame spaces, less
+// the ~2 mm the screen box runs taller than print; re-measured once the fonts land.
+// ponytail: needs scripts; a sandboxed no-script iframe falls back to the 297 mm page above.
+const ROLL_FIT = `<script>(function(){function fit(){var p=document.querySelector(".page");if(!p)return;var h=Math.ceil(p.getBoundingClientRect().height*25.4/96)+6;var el=document.getElementById("roll-fit")||document.head.appendChild(document.createElement("style"));el.id="roll-fit";el.textContent="@page{size:80mm "+h+"mm;margin:0}";}fit();if(document.fonts)document.fonts.ready.then(fit);})();</script>`;
 
 /** Waits for the print document's own fonts to finish loading (bounded to
  * 1.5s so a font-loading hiccup degrades to the system-font fallback
@@ -463,6 +466,11 @@ function waitForFonts(doc: Document): Promise<void> {
  * dialog with nothing to look at first was a regression from that, not
  * "the same mechanism" the old comment here claimed. "Save as PDF" in the
  * print dialog is how the user actually gets a PDF file out of this. */
+/** One date-time style on every document and export, always Kenya time: "2 Dec 2026, 10:00". */
+export function documentStamp(d: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Nairobi", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
+}
+
 export function printDocument(input: string | DocumentSpec, title?: string) {
   const html = typeof input === "string" ? input : renderDocument(input);
   title = title ?? (typeof input === "string" ? "Hakiqa Document" : input.title);

@@ -13,24 +13,29 @@ const doc = (n) => renderDocument({
   party: { name: 'Jane Wanjiru', lines: ['Owner, Block B'] },
   columns: [{ key: 'date', label: 'Date' }, { key: 'ref', label: 'Ref' }, { key: 'desc', label: 'Description' }, { key: 'amount', label: 'Amount', align: 'right' }],
   lines: Array.from({ length: n }, (_, i) => row(i)), grandTotal: { label: 'Balance', value: 'KES 120,000' },
-  signatures: [{ label: 'Prepared by', name: 'Accounts' }, { label: 'Approved by' }], generatedNote: 'Generated 2 Dec 2026, 10:00',
+  signatures: [{ label: 'Prepared by', name: 'Accounts' }, { label: 'Approved by' }],
 })
 const SHORT = 4, LONG = 26 // LONG is tuned to just spill onto a second page
 
+let lastHeightMm = 0
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 794, height: 1123 } }) // A4 at 96 dpi
 const pages = async (html, name) => {
   await page.setContent(html, { waitUntil: 'load' })
+  await page.evaluate(() => document.fonts.ready)
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true })
   if (process.env.OUT) writeFileSync(`${process.env.OUT}/${name}.pdf`, pdf)
-  return (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length
+  const raw = pdf.toString('latin1')
+  lastHeightMm = Number(raw.match(/\/MediaBox\s*\[\s*0 0 [\d.]+ ([\d.]+)/)?.[1] ?? 0) * 25.4 / 72
+  return (raw.match(/\/Type\s*\/Page[^s]/g) ?? []).length
 }
 try {
   assert.equal(await pages(doc(SHORT), 'short'), 1, 'short report fits one page (footer does not spill onto its own page)')
   assert.equal(await pages(doc(LONG), 'long'), 2, 'slightly long report takes exactly two pages')
   await pages(renderDocument({ kind: 'Receipt', title: 'Receipt', branding, paper: 'roll80', number: 'RCP-0042',
     items: [{ name: 'Sugar 2kg', qty: 2, unitPrice: 250, amount: 450, discount: 50, discountLabel: '10%' }, { name: 'Bread', amount: 65 }],
-    cartDiscount: 15, payments: [{ label: 'M-Pesa QKX12AB34 · Till 123456', value: '500' }], barcode: 'RCP-0042' }), 'receipt')
+    cartDiscount: 15, payments: [{ label: 'M-Pesa QKX12AB34 · Till 123456', value: '500' }], barcode: 'RCP-0042' }), 'receipt') === 1 || assert.fail('receipt prints on one slip')
+  assert.ok(lastHeightMm > 80 && lastHeightMm < 200, `80 mm slip is sized to its content, not a 297 mm page (${lastHeightMm.toFixed(0)} mm)`)
   // Footer geometry under print media: bottom edge 14 mm (52.9 px) above the page foot, and the frame reserves its height.
   await page.setContent(doc(SHORT), { waitUntil: 'load' })
   await page.emulateMedia({ media: 'print' })
