@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, ChevronDown, Search, X } from 'lucide-react'
-import { useOutside, usePopover } from './Overlay'
+import { Check, ChevronDown, Search } from 'lucide-react'
+import { Sheet, useIsPhone, useOutside, usePopover } from './Overlay'
 import { Button } from './Guarded'
 
 /**
  * Select and MultiSelect (standards §17.1). Replaces the 45 hand-built and 21 native selects.
  *   - Search appears by itself at 8+ options, as the first row: "Search 12 suppliers". Matches anywhere.
  *   - Required: no empty row, starts on the placeholder "Choose a …". Optional: first row "None".
- *   - Phone too: the list opens under the field you tapped (never a bottom sheet), scrolling the page to make room
- *     and staying above the on-screen keyboard. The person keeps their place in the form.
+ *   - Phone (useIsPhone): a bottom sheet over everything (tab bar, SaveBar) titled with the label, 52 px rows, and
+ *     MultiSelect's "N chosen · Clear · Done" always in view; tapping the backdrop is Done (Hakiqa Stock UAT, 2 Dec 2026:
+ *     the anchored list hid its Done behind the tab bar). Tablet and desktop: the list under the field, foot always in view.
+ *   - MultiSelect trigger: the chosen names as text, 2 lines at most, then "+N more". No buttons inside the button.
  *   - Keyboard: arrows, Enter, Escape, type-to-jump. 6 rows visible (44 px), then scroll.
  *   - Not for actions (use <Menu>), not for 2–3 visible choices (use <Segmented> or <RadioGroup>).
  * Backwards compatible with the old props: `searchable` still forces search on.
@@ -56,7 +58,7 @@ function useList(options: SelectOption[], query: string) {
   }, [options, query])
 }
 
-function Trigger({ open, onClick, label, text, empty, disabled, invalid, id, describedBy, btnRef, className }: { open: boolean; onClick: () => void; label?: string; text: React.ReactNode; empty: boolean; disabled?: boolean; invalid?: boolean; id?: string; describedBy?: string; btnRef: React.RefObject<HTMLButtonElement | null>; className?: string }) {
+function Trigger({ open, onClick, label, text, more, empty, disabled, invalid, id, describedBy, btnRef, className }: { open: boolean; onClick: () => void; label?: string; text: React.ReactNode; more?: string; empty: boolean; disabled?: boolean; invalid?: boolean; id?: string; describedBy?: string; btnRef: React.RefObject<HTMLButtonElement | null>; className?: string }) {
   return (
     // contain: inline-size -- the trigger sizes to its field, never to a long option, so the ellipsis works inside flex/grid
     // layouts too (a long tour name pushed Stay's "Plan a departure" sheet 74 px sideways at 375 px).
@@ -64,24 +66,27 @@ function Trigger({ open, onClick, label, text, empty, disabled, invalid, id, des
       ref={btnRef} id={id} type="button" disabled={disabled} onClick={onClick}
       aria-haspopup="listbox" aria-expanded={open} aria-label={id ? undefined : label} aria-describedby={describedBy} aria-invalid={invalid || undefined}
       className={`bp-control ${className ?? ''}`} data-invalid={invalid || undefined} data-disabled={disabled || undefined}
-      style={{ width: '100%', minWidth: 0, contain: 'inline-size', alignItems: 'center', gap: 10, padding: '0 14px', cursor: 'pointer', textAlign: 'left', font: '600 16px Urbanist, sans-serif', ...(open ? { borderColor: 'var(--c-signal)', boxShadow: '0 0 0 2px var(--c-ring)' } : {}) }}
+      style={{ width: '100%', minWidth: 0, contain: 'inline-size', alignItems: 'center', gap: 10, padding: '6px 14px', cursor: 'pointer', textAlign: 'left', font: '600 16px Urbanist, sans-serif', ...(open ? { borderColor: 'var(--c-signal)', boxShadow: '0 0 0 2px var(--c-ring)' } : {}) }}
     >
-      <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: empty ? 'var(--c-muted)' : undefined }}>{text}</span>
+      {/* Two lines at most (MultiSelect's names); a single value still ends in an ellipsis. */}
+      <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflowWrap: 'anywhere', lineHeight: 1.3, color: empty ? 'var(--c-muted)' : undefined }}>{text}</span>
+      {more && <span style={{ flex: 'none', fontSize: 15, fontWeight: 700, color: 'var(--c-muted)' }}>{more}</span>}
       <ChevronDown size={18} aria-hidden="true" style={{ color: 'var(--c-muted)', transform: open ? 'rotate(180deg)' : undefined }} />
     </button>
   )
 }
 
-function ListBody({ rows, isOn, onPick, query, setQuery, showSearch, searchPh, active, setActive, onKey, multi, listId, label }: { rows: SelectOption[]; isOn: (v: string) => boolean; onPick: (v: string) => void; query: string; setQuery: (q: string) => void; showSearch: boolean; searchPh: string; active: number; setActive: (n: number) => void; onKey: (e: React.KeyboardEvent) => void; multi?: boolean; listId: string; label?: string }) {
+function ListBody({ rows, isOn, onPick, query, setQuery, showSearch, searchPh, active, setActive, onKey, multi, listId, label, sheet }: { rows: SelectOption[]; isOn: (v: string) => boolean; onPick: (v: string) => void; query: string; setQuery: (q: string) => void; showSearch: boolean; searchPh: string; active: number; setActive: (n: number) => void; onKey: (e: React.KeyboardEvent) => void; multi?: boolean; listId: string; label?: string; sheet?: boolean }) {
   const search = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLUListElement>(null)
-  useEffect(() => { requestAnimationFrame(() => (showSearch ? search.current : list.current)?.focus()) }, [showSearch])
+  // Phone: no auto-focus, so the keyboard doesn't cover half the sheet before the person has looked.
+  useEffect(() => { if (!sheet) requestAnimationFrame(() => (showSearch ? search.current : list.current)?.focus()) }, [showSearch, sheet])
   return (
     <>
       {showSearch && (
         <div className="bp-pop-search"><div><Search size={18} aria-hidden="true" style={{ color: 'var(--c-muted)' }} /><input ref={search} value={query} onChange={(e) => { setQuery(e.target.value); setActive(0) }} onKeyDown={onKey} placeholder={searchPh} aria-label={searchPh} aria-controls={listId} /></div></div>
       )}
-      <ul ref={list} id={listId} role="listbox" aria-label={label} aria-multiselectable={multi || undefined} tabIndex={-1} onKeyDown={onKey} style={{ listStyle: 'none', margin: 0, padding: '4px 0', maxHeight: 264, overflow: 'auto', outline: 'none' }}>
+      <ul ref={list} id={listId} role="listbox" aria-label={label} aria-multiselectable={multi || undefined} tabIndex={-1} onKeyDown={onKey} style={{ listStyle: 'none', margin: 0, padding: '4px 0', flex: '1 1 auto', minHeight: 0, maxHeight: sheet ? undefined : 264, overflow: 'auto', outline: 'none' }}>
         {rows.length === 0 && <li className="bp-help" style={{ padding: '12px 14px' }}>Nothing matches "{query}"</li>}
         {rows.map((o, i) => {
           const on = isOn(o.value)
@@ -112,11 +117,13 @@ function useSelectCore(options: SelectOption[], forceSearch: boolean | undefined
   const [active, setActive] = useState(0)
   const btn = useRef<HTMLButtonElement>(null)
   const pop = useRef<HTMLDivElement>(null)
-  const style = usePopover(btn, open, { width: 'anchor', maxHeight: 340 })
+  const phone = useIsPhone()
+  // The foot stays in view: the list shrinks inside the popover's max height, never the foot.
+  const style = { ...usePopover(btn, open && !phone, { width: 'anchor', maxHeight: 340 }), display: 'flex', flexDirection: 'column' } as const
   const rows = useList(options, query)
   const showSearch = forceSearch ?? options.length >= SEARCH_AT
   const close = useCallback(() => { setOpen(false); setQuery(''); requestAnimationFrame(() => btn.current?.focus()) }, [])
-  useOutside([btn, pop], open, close)
+  useOutside([btn, pop], open && !phone, close)
   const searchPh = `Search ${options.length} ${noun ?? (label ? plural(label.toLowerCase()) : 'options')}`
   const typed = useRef({ s: '', t: 0 })
   const keys = (pick: (v: string) => void) => (e: React.KeyboardEvent) => {
@@ -131,7 +138,7 @@ function useSelectCore(options: SelectOption[], forceSearch: boolean | undefined
       const i = rows.findIndex((o) => o.label.toLowerCase().startsWith(typed.current.s)); if (i >= 0) setActive(i)
     }
   }
-  return { open, setOpen, query, setQuery, active, setActive, btn, pop, style, rows, showSearch, close, searchPh, keys }
+  return { open, setOpen, query, setQuery, active, setActive, btn, pop, style, phone, rows, showSearch, close, searchPh, keys }
 }
 
 export function Select({ value, onChange, options, label, noun, placeholder, disabled, invalid, searchable, optional, className, buttonClassName, id, 'aria-describedby': describedBy }: SelectProps) {
@@ -142,11 +149,13 @@ export function Select({ value, onChange, options, label, noun, placeholder, dis
   const current = opts.find((o) => o.value === value)
   const pick = (v: string) => { onChange(v); c.close() }
   useEffect(() => { if (c.open) c.setActive(Math.max(0, c.rows.findIndex((o) => o.value === value))) }, [c.open]) // eslint-disable-line react-hooks/exhaustive-deps
-  const body = <ListBody rows={c.rows} isOn={(v) => v === value} onPick={pick} query={c.query} setQuery={c.setQuery} showSearch={c.showSearch} searchPh={c.searchPh} active={c.active} setActive={c.setActive} onKey={c.keys(pick)} listId={listId} label={label} />
+  const body = <ListBody sheet={c.phone} rows={c.rows} isOn={(v) => v === value} onPick={pick} query={c.query} setQuery={c.setQuery} showSearch={c.showSearch} searchPh={c.searchPh} active={c.active} setActive={c.setActive} onKey={c.keys(pick)} listId={listId} label={label} />
   return (
     <div className={className} style={{ position: 'relative' }}>
       <Trigger btnRef={c.btn} open={c.open} onClick={() => (c.open ? c.close() : c.setOpen(true))} label={label} text={current ? current.label : placeholder ?? `Choose ${label ? 'a ' + label.toLowerCase() : 'one'}`} empty={!current} disabled={disabled} invalid={invalid} id={id} describedBy={describedBy} className={buttonClassName} />
-      {c.open && createPortal(<div ref={c.pop} className="bp-pop" style={c.style}>{body}</div>, document.body)}
+      {c.phone
+        ? <Sheet open={c.open} title={label ?? 'Choose one'} onClose={c.close} full={c.showSearch}>{body}</Sheet>
+        : c.open && createPortal(<div ref={c.pop} className="bp-pop" style={c.style}>{body}</div>, document.body)}
     </div>
   )
 }
@@ -159,25 +168,23 @@ export function MultiSelect({ value, onChange, options, label, noun, placeholder
   const toggle = (v: string) => setDraft((d) => (d.includes(v) ? d.filter((x) => x !== v) : [...d, v]))
   const done = () => { onChange(draft); c.close() }
   const chosen = options.filter((o) => value.includes(o.value))
-  const text = chosen.length === 0
-    ? placeholder ?? `Choose ${noun ?? 'options'}`
-    : <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>{chosen.slice(0, 2).map((o) => (
-        <span key={o.value} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, height: 30, padding: '0 6px 0 12px', borderRadius: 999, background: 'var(--c-selected)', fontSize: 15, fontWeight: 700 }}>
-          {o.label}<span role="button" tabIndex={0} aria-label={`Remove ${o.label}`} onClick={(e) => { e.stopPropagation(); onChange(value.filter((x) => x !== o.value)) }} style={{ display: 'inline-flex' }}><X size={15} /></span>
-        </span>
-      ))}{chosen.length > 2 && <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--c-muted)' }}>+{chosen.length - 2}</span>}</span>
+  const text = chosen.length === 0 ? placeholder ?? `Choose ${noun ?? 'options'}` : chosen.slice(0, 2).map((o) => o.label).join(', ')
+  const more = chosen.length > 2 ? `+${chosen.length - 2} more` : undefined
   const foot = (
     <div style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '10px 12px', borderTop: '1px solid var(--c-border)' }}>
       {selectAll && options.length > 20 && <Button variant="quiet" onClick={() => setDraft(draft.length === options.length ? [] : options.map((o) => o.value))}>{draft.length === options.length ? 'Clear all' : 'Select all'}</Button>}
       <span className="bp-help" style={{ flex: 1 }}>{draft.length} chosen</span>
+      {draft.length > 0 && <Button variant="quiet" onClick={() => setDraft([])}>Clear</Button>}
       <Button variant="secondary" onClick={done}>Done</Button>
     </div>
   )
-  const body = <ListBody multi rows={c.rows} isOn={(v) => draft.includes(v)} onPick={toggle} query={c.query} setQuery={c.setQuery} showSearch={c.showSearch} searchPh={c.searchPh} active={c.active} setActive={c.setActive} onKey={c.keys(toggle)} listId={listId} label={label} />
+  const body = <ListBody multi sheet={c.phone} rows={c.rows} isOn={(v) => draft.includes(v)} onPick={toggle} query={c.query} setQuery={c.setQuery} showSearch={c.showSearch} searchPh={c.searchPh} active={c.active} setActive={c.setActive} onKey={c.keys(toggle)} listId={listId} label={label} />
   return (
     <div className={className} style={{ position: 'relative' }}>
-      <Trigger btnRef={c.btn} open={c.open} onClick={() => (c.open ? done() : c.setOpen(true))} label={label} text={text} empty={chosen.length === 0} disabled={disabled} invalid={invalid} id={id} describedBy={describedBy} className={buttonClassName} />
-      {c.open && createPortal(<div ref={c.pop} className="bp-pop" style={c.style}>{body}{foot}</div>, document.body)}
+      <Trigger btnRef={c.btn} open={c.open} onClick={() => (c.open ? done() : c.setOpen(true))} label={label} text={text} more={more} empty={chosen.length === 0} disabled={disabled} invalid={invalid} id={id} describedBy={describedBy} className={buttonClassName} />
+      {c.phone
+        ? <Sheet open={c.open} title={label ?? 'Choose'} onClose={done} full={c.showSearch} footer={foot}>{body}</Sheet>
+        : c.open && createPortal(<div ref={c.pop} className="bp-pop" style={c.style}>{body}{foot}</div>, document.body)}
     </div>
   )
 }
