@@ -44,9 +44,10 @@
 :root .bp-kit-aside { margin-top: -8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
 /* Loaded: skeleton shapes and the stale-data notice above kept content. */
-:root .bp-kit-load { border: 1px solid var(--c-border); border-radius: 20px; background: var(--c-surface); overflow: hidden; }
+:root .bp-kit-load { border: 1px solid var(--c-border); border-radius: 20px; background: var(--c-surface); box-shadow: var(--shadow-md, none); overflow: hidden; }
 :root .bp-kit-load.bp-kit-load-stack { padding: 20px; }
 :root .bp-kit-load-stack { display: flex; flex-direction: column; gap: 12px; }
+:root .bp-kit-load-stack[data-detail] { gap: 16px; }
 :root .bp-kit-load-cards { display: grid; gap: 12px; }
 @media (min-width: 640px) { :root .bp-kit-load-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { :root .bp-kit-load-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

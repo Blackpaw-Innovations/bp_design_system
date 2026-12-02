@@ -128,12 +128,12 @@ export function PickTable<T>({ noun, actions, ...table }: Omit<DataTableProps<T>
 /** The slice of a react-query result Loaded reads (no dependency on react-query itself). */
 export interface LoadedQuery<T> { data?: T; isLoading: boolean; isError: boolean; isFetching?: boolean; error?: unknown; refetch: () => unknown }
 
-const bar = (h: number, w: string | number = '100%', r?: number) => <div style={{ height: h, width: w, borderRadius: r }}><Skeleton className="h-full w-full" /></div>
+const bar = (h: number, w: string | number = '100%', r?: number) => <div style={{ height: h, width: w, borderRadius: r, overflow: r ? 'hidden' : undefined }}><Skeleton className="h-full w-full" /></div>
 
 function LoadingShape({ skeleton }: { skeleton: 'list' | 'table' | 'cards' | 'detail' }) {
   if (skeleton === 'list') return <div className="bp-kit-load" aria-busy="true" aria-label="Loading">{[1, 2, 3].map((n) => <ListItemSkeleton key={n} />)}</div>
   if (skeleton === 'cards') return <div className="bp-kit-load-cards" aria-busy="true" aria-label="Loading">{[1, 2, 3, 4].map((n) => <Fragment key={n}>{bar(112, '100%', 16)}</Fragment>)}</div>
-  if (skeleton === 'detail') return <div className="bp-kit-load-stack" aria-busy="true" aria-label="Loading">{bar(32, 256)}{bar(160, '100%', 16)}{bar(224, '100%', 16)}</div>
+  if (skeleton === 'detail') return <div className="bp-kit-load-stack" data-detail aria-busy="true" aria-label="Loading">{bar(32, 256)}{bar(160, '100%', 16)}{bar(224, '100%', 16)}</div>
   return <div className="bp-kit-load bp-kit-load-stack" aria-busy="true" aria-label="Loading">{bar(20, 160)}{[1, 2, 3, 4, 5, 6].map((n) => <Fragment key={n}>{bar(40)}</Fragment>)}</div>
 }
 
