@@ -18,7 +18,7 @@
 .t-body-sm  { font-size: var(--fs-meta); line-height: 1.5; }
 .t-label    { font-family: var(--bp-font-label); font-size: var(--fs-meta); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
 .t-label-sm { font-family: var(--bp-font-label); font-size: var(--fs-meta); font-weight: 800; letter-spacing: .1em;  text-transform: uppercase; line-height: 1; }
-.t-caption  { font-size: var(--fs-meta); line-height: 1.4; color: hsl(var(--bp-muted)); }
+.t-caption  { font-size: var(--fs-meta); line-height: 1.4; color: hsl(var(--color-ink)); }
 
 /* ── HeroHeader ─────────────────────────────────────────────── */
 .c-hero {
@@ -88,7 +88,7 @@
   color: hsl(var(--color-ink));
 }
 .c-kpi .kpi-foot   { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-.c-kpi .kpi-insight { font-size: var(--fs-meta); color: hsl(var(--color-muted)); }
+.c-kpi .kpi-insight { font-size: var(--fs-meta); color: hsl(var(--color-ink)); }
 
 /* Sparkline inside KpiCard */
 .spark { display: flex; align-items: flex-end; gap: 3px; height: 30px; margin-top: 14px; }
@@ -126,7 +126,7 @@
   font-weight: 800; font-size: var(--fs-meta); color: hsl(var(--color-accent));
 }
 .p-row .name  { font-weight: 700; font-size: var(--fs-meta); }
-.p-row .sub   { font-size: var(--fs-meta); color: hsl(var(--color-muted)); }
+.p-row .sub   { font-size: var(--fs-meta); color: hsl(var(--color-ink)); }
 .p-row .amt   { font-family: var(--color-display-font); font-size: 1.125rem; font-weight: 600; }
 
 /* ── Empty state (Haki mascot) ──────────────────────────────── */
@@ -136,7 +136,7 @@
   filter: drop-shadow(0 8px 18px hsl(var(--color-accent) / .25));
 }
 .empty h4 { font-size: var(--fs-meta); font-weight: 700; }
-.empty p  { font-size: var(--fs-meta); color: hsl(var(--color-muted)); margin-top: 4px; max-width: 260px; }
+.empty p  { font-size: var(--fs-meta); color: hsl(var(--color-ink)); margin-top: 4px; max-width: 260px; }
 .empty .btn { margin-top: 16px; }
 
 /* ── HakiTip (mascot-icon tip/advice/warning/announce/alert banner) ── */

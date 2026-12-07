@@ -52,7 +52,8 @@ export function setTextSize(size: TextSize): void {
 }
 
 /**
- * Inline <script> body for index.html <head>, so the first paint is already the right size (no jump).
+ * Script body for index.html <head>, so the first paint is already the right size (no jump). Ship it as a same-origin
+ * file with a plain <script src> (not deferred): Hakiqa sites send script-src 'self', which blocks inline scripts.
  * Same logic as getTextSize(); keep the two in step.
  */
 export const TEXT_SIZE_BOOT_SCRIPT = `(function(){try{var k='${TEXT_SIZE_KEY}',v=localStorage.getItem(k),d=document.documentElement;if(v!=='standard'&&v!=='large'&&v!=='larger'){v='standard';if(window.CSS&&CSS.supports('font','-apple-system-body')){var s=document.createElement('span');s.style.font='-apple-system-body';s.style.position='absolute';s.style.visibility='hidden';d.appendChild(s);var r=parseFloat(getComputedStyle(s).fontSize)/17;s.remove();v=r>=1.22?'larger':r>=1.07?'large':'standard'}}d.setAttribute('data-text-size',v)}catch(e){}})();`

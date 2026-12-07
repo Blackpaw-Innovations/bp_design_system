@@ -120,7 +120,7 @@ html:root[data-text-size="large"] { font-size: 115%; }
 html:root[data-text-size="larger"] { font-size: 130%; }
 
 /* Help and sub text read in full ink: grey help text was the hardest thing on the screen to read. */
-:root :is(.bp-help, .bp-record-row .sub, .p-row .sub, .bp-setting-label > span, .bp-choice-sub, .bp-menu-hint, .bp-why,
+:root :is(.bp-help, .t-caption, .c-kpi .kpi-insight, .empty p, .bp-record-row .sub, .p-row .sub, .bp-setting-label > span, .bp-choice-sub, .bp-menu-hint, .bp-why,
           .bp-page-header .bp-title-context, .bp-confirm p, .bp-stat .note, .bp-pk-slip dt > .sub):not([data-print-document] *) {
   color: var(--g-ink);
 }
