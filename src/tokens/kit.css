@@ -8,7 +8,7 @@
 
 /* Breadcrumbs: sits 8 px closer to the card it names. */
 :root .bp-kit-crumbs { margin-bottom: -8px; }
-:root .bp-kit-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13px; font-weight: 700; color: var(--c-muted); }
+:root .bp-kit-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-meta); font-weight: 700; color: var(--c-muted); }
 :root .bp-kit-crumbs li { display: inline-flex; align-items: center; }
 :root .bp-kit-crumbs a { position: relative; color: var(--c-signal); text-decoration: none; text-underline-offset: 2px; }
 :root .bp-kit-crumbs a::after { content: ""; position: absolute; inset: -16px -8px; } /* 44 px tap target */
@@ -21,15 +21,15 @@
   display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
   animation: bp-kit-follow-in 0.28s ease-out 0.08s both;
 }
-:root .bp-kit-follow > .eyebrow { display: inline-flex; border-radius: 999px; padding: 4px 12px; background: var(--c-action); color: var(--c-on-action); font-size: 13px; font-weight: 800; }
-:root .bp-kit-follow .title { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.2; color: var(--pk-on-hero); }
-:root .bp-kit-follow .body { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--pk-on-hero); }
+:root .bp-kit-follow > .eyebrow { display: inline-flex; border-radius: 999px; padding: 4px 12px; background: var(--c-action); color: var(--c-on-action); font-size: var(--fs-meta); font-weight: 800; }
+:root .bp-kit-follow .title { margin: 0; font-size: var(--fs-section); font-weight: 900; line-height: 1.2; color: var(--pk-on-hero); }
+:root .bp-kit-follow .body { margin: 4px 0 0; font-size: var(--fs-meta); line-height: 1.6; color: var(--pk-on-hero); }
 :root .bp-kit-follow-row { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; }
 :root .bp-kit-follow-row > .go { display: flex; }
 :root .bp-kit-follow-go {
   display: inline-flex; flex: 1; min-height: 48px; align-items: center; justify-content: center; gap: 8px;
   border: 2px solid var(--pk-on-hero); border-radius: 999px; padding: 8px 20px;
-  font-size: 16px; font-weight: 800; color: var(--pk-on-hero); text-decoration: none; transition: background-color 0.15s;
+  font-size: 1rem; font-weight: 800; color: var(--pk-on-hero); text-decoration: none; transition: background-color 0.15s;
 }
 :root .bp-kit-follow-go:hover { background: var(--pk-on-hero-hover, rgb(255 255 255 / 0.1)); }
 :root .bp-kit-follow-go:focus-visible { outline: 2px solid var(--pk-on-hero); outline-offset: 2px; }
@@ -58,4 +58,4 @@
 /* Section: heading + count + one action, 12 px above its content. */
 :root .bp-kit-section { display: flex; flex-direction: column; gap: 12px; }
 :root .bp-kit-section > .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-:root .bp-kit-section > .head > h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 800; color: var(--c-ink); }
+:root .bp-kit-section > .head > h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-body); font-weight: 800; color: var(--c-ink); }

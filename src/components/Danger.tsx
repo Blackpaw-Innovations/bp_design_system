@@ -15,8 +15,8 @@ import { Button } from './Guarded'
 export function DangerZone({ title, children, action, tone = 'outline' }: { title: string; children: ReactNode; action: ReactNode; tone?: 'outline' | 'solid' }) {
   return (
     <section className="bp-danger-card" data-tone={tone === 'solid' ? 'solid' : undefined} aria-label={title}>
-      <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>{title}</h3>
-      <div style={{ fontSize: 15, lineHeight: 1.45, color: tone === 'solid' ? '#fff' : 'var(--c-muted)' }}>{children}</div>
+      <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 800 }}>{title}</h3>
+      <div style={{ fontSize: '0.9375rem', lineHeight: 1.45, color: tone === 'solid' ? '#fff' : 'var(--c-muted)' }}>{children}</div>
       <div style={{ display: 'flex', paddingTop: 6 }}>{action}</div>
     </section>
   )
@@ -50,9 +50,9 @@ export function TypeToConfirmDialog({ open, title, body, word, confirmLabel, can
   return createPortal(
     <div className="bp-confirm-layer" onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel() }}>
       <section className="bp-dialog" data-size="sm" role="alertdialog" aria-modal="true" aria-label={title} style={{ padding: 24, gap: 10 }}>
-        <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>{title}</h2>
-        <p className="bp-help" style={{ margin: 0, fontSize: 16 }}>{body}</p>
-        <label style={{ fontSize: 15, fontWeight: 700 }}>Type <b>{word}</b> to confirm</label>
+        <h2 style={{ margin: 0, fontSize: '1.375rem', fontWeight: 800 }}>{title}</h2>
+        <p className="bp-help" style={{ margin: 0, fontSize: '1rem' }}>{body}</p>
+        <label style={{ fontSize: '0.9375rem', fontWeight: 700 }}>Type <b>{word}</b> to confirm</label>
         <div className="bp-control"><input autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={word} aria-label={`Type ${word} to confirm`} /></div>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, paddingTop: 8 }}>
           <Button variant="quiet" onClick={onCancel}>{cancelLabel}</Button>

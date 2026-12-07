@@ -98,7 +98,7 @@ export function BadgeProgressCard(props: BadgeProgressCardProps) {
     return (
       <div className={cn('p-card p-5', className)}>
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-[13px] font-bold text-[hsl(var(--color-muted))]">{title}</h3>
+          <h3 className="text-[0.9375rem] font-bold text-[hsl(var(--color-muted))]">{title}</h3>
           <TierChip tier={tier} iconSrc={tierIconSrc} />
         </div>
         <div className="flex justify-center py-4">
@@ -117,10 +117,10 @@ export function BadgeProgressCard(props: BadgeProgressCardProps) {
   return (
     <div className={cn('p-card p-5', className)}>
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-[14px] font-bold">{title}</h3>
+        <h3 className="text-[0.9375rem] font-bold">{title}</h3>
         <TierChip tier={tier} iconSrc={tierIconSrc} />
       </div>
-      <div className="mt-2.5 text-[32px] font-extrabold leading-none tracking-tight">{props.displayValue}</div>
+      <div className="mt-2.5 text-[2rem] font-extrabold leading-none tracking-tight">{props.displayValue}</div>
       <div className="mt-2.5"><Sparkline series={props.series} tier={tier} /></div>
       {(props.trendLabel || props.targetLabel) && (
         <div className="mt-2 flex items-center justify-between text-xs text-[hsl(var(--color-muted))]">

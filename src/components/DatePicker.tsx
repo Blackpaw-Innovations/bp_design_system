@@ -68,11 +68,11 @@ function Month({ month, setMonth, isStart, isEnd, inRange, onPick, min, max, lim
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <button type="button" className="bp-icon-btn" aria-label="Previous month" disabled={!prevOk} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronLeft size={18} /></button>
-        <div aria-live="polite" style={{ flex: 1, textAlign: 'center', fontSize: 17, fontWeight: 800 }}>{MONTHS_LONG[month.getMonth()]} {month.getFullYear()}</div>
+        <div aria-live="polite" style={{ flex: 1, textAlign: 'center', fontSize: '1.0625rem', fontWeight: 800 }}>{MONTHS_LONG[month.getMonth()]} {month.getFullYear()}</div>
         <button type="button" className="bp-icon-btn" aria-label="Next month" disabled={!nextOk} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><ChevronRight size={18} /></button>
       </div>
       <div role="grid" style={{ display: 'grid', gridTemplateColumns: `repeat(7, ${cell}px)`, rowGap: 2 }}>
-        {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => <div key={d} role="columnheader" style={{ height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: 'var(--c-muted)' }}>{d}</div>)}
+        {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => <div key={d} role="columnheader" style={{ height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.9375rem', fontWeight: 700, color: 'var(--c-muted)' }}>{d}</div>)}
         {cells.map((s, i) => {
           if (!s) return <div key={`b${i}`} />
           const end = isStart(s) || isEnd(s), band = inRange(s), dis = out(s)
@@ -179,7 +179,7 @@ export function DateRangePicker({ value, onChange, presets = DEFAULT_PRESETS, mi
           {presets && (
             <div role="listbox" aria-labelledby={presetId} style={{ width: 170, padding: 10, borderRight: '1px solid var(--c-border)', display: 'flex', flexDirection: 'column', gap: 2 }}>
               <span id={presetId} hidden>Quick ranges</span>
-              {presets.map((k) => <button key={k} type="button" role="option" aria-selected={activePreset === k} className="bp-opt" style={{ border: 0, borderRadius: 10, background: activePreset === k ? 'var(--c-selected)' : 'transparent', fontWeight: activePreset === k ? 800 : 600, fontSize: 15 }} onClick={() => usePreset(k)}>{PRESET_LABEL[k]}</button>)}
+              {presets.map((k) => <button key={k} type="button" role="option" aria-selected={activePreset === k} className="bp-opt" style={{ border: 0, borderRadius: 10, background: activePreset === k ? 'var(--c-selected)' : 'transparent', fontWeight: activePreset === k ? 800 : 600, fontSize: '0.9375rem' }} onClick={() => usePreset(k)}>{PRESET_LABEL[k]}</button>)}
             </div>
           )}
           <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>

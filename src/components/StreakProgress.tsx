@@ -48,7 +48,7 @@ export function StreakProgress({ variant, current, next, ladder = [], recent = [
         {ladder.map((r) => (
           <span key={r.days} style={{ position: "absolute", left: `${(r.days / max) * 100}%`, top: 0, transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
             <img src={r.thumb} alt="" style={{ width: 56, height: 56, filter: r.earned ? "none" : "grayscale(1)", opacity: r.earned ? 1 : 0.5 }} />
-            <span style={{ fontSize: 13, fontWeight: 800, color: onNavy ? "#fff" : "var(--ink)" }}>{r.days} days</span>
+            <span style={{ fontSize: '0.9375rem', fontWeight: 800, color: onNavy ? "#fff" : "var(--ink)" }}>{r.days} days</span>
           </span>
         ))}
       </div>

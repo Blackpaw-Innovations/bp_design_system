@@ -53,13 +53,13 @@ function Card({ c, stage, next, onMove, onOpen }: { c: BoardCard; stage: BoardSt
         <span className="bp-card-muted" style={{ flex: 1, fontWeight: 700 }}>{c.id}</span>
         {c.attention && <span className="bp-attn-dot" role="img" aria-label="Needs you" />}
       </div>
-      <div style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.3 }}>{c.title}</div>
+      <div style={{ fontSize: '0.9375rem', fontWeight: 800, lineHeight: 1.3 }}>{c.title}</div>
       <div className="bp-card-muted" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         {c.person ? <Avatar name={c.person} size={24} /> : null}
         <span style={{ flex: 1, fontWeight: 600, color: c.person ? undefined : 'var(--v-warn)' }}>{c.person ?? 'Not assigned'}</span>
         <span style={{ fontWeight: c.stale ? 800 : 600, color: c.stale && !stage.live ? 'var(--v-crit)' : undefined }}>{c.inStage}{c.stale ? ' here' : ''}</span>
       </div>
-      {c.amount && <div style={{ fontSize: 15, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{c.amount}</div>}
+      {c.amount && <div style={{ fontSize: '0.9375rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{c.amount}</div>}
       <div onClick={(e) => e.stopPropagation()} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {c.blocked
           ? <><div className="bp-card-blocked">{c.blocked}</div>{c.blockedAction && <Button variant="secondary" fullWidth onClick={c.blockedAction.onClick}>{c.blockedAction.label}</Button>}</>
@@ -79,7 +79,7 @@ export function Board({ stages, cards, onMove, onOpen, totals, needsInput = [], 
     const list = cards.filter((c) => c.stage === s.key)
     return list.length
       ? list.map((c) => <Card key={c.id} c={c} stage={s} next={nextOf(s.key)} onMove={() => move(c)} onOpen={() => onOpen(c.id)} />)
-      : <div style={{ border: '1.5px dashed var(--c-border)', borderRadius: 14, padding: 16, fontSize: 15, color: 'var(--c-muted)', textAlign: 'center' }}>{emptyText}</div>
+      : <div style={{ border: '1.5px dashed var(--c-border)', borderRadius: 14, padding: 16, fontSize: '0.9375rem', color: 'var(--c-muted)', textAlign: 'center' }}>{emptyText}</div>
   }
   if (phone) {
     const s = stages.find((x) => x.key === phoneStage) ?? stages[0]
@@ -99,7 +99,7 @@ export function Board({ stages, cards, onMove, onOpen, totals, needsInput = [], 
         return (
           <section key={s.key} className="bp-col" aria-label={`${s.label}, ${n}`}>
             <header style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '4px 6px 2px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="bp-col-key" style={{ background: s.color }} /><span style={{ flex: 1, fontSize: 17, fontWeight: 800 }}>{s.label}</span><span className="bp-count" style={{ background: 'var(--c-surface)' }}>{n}</span></div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span className="bp-col-key" style={{ background: s.color }} /><span style={{ flex: 1, fontSize: '1.0625rem', fontWeight: 800 }}>{s.label}</span><span className="bp-count" style={{ background: 'var(--c-surface)' }}>{n}</span></div>
               {totals?.[s.key] && <span className="bp-help" style={{ paddingLeft: 18, fontWeight: 600 }}>{totals[s.key]}</span>}
             </header>
             {column(s)}
@@ -174,7 +174,7 @@ export function LaneBoard({ lanes, cards, onOpen, renderLink, emptyText = 'Nothi
               {c.action && <Button variant="secondary" fullWidth onClick={c.action.onClick}>{c.action.label}</Button>}
             </article>
           ))
-          : <div style={{ border: '1.5px dashed var(--c-border)', borderRadius: 14, padding: 16, fontSize: 15, color: 'var(--c-muted)', textAlign: 'center' }}>{emptyText}</div>}
+          : <div style={{ border: '1.5px dashed var(--c-border)', borderRadius: 14, padding: 16, fontSize: '0.9375rem', color: 'var(--c-muted)', textAlign: 'center' }}>{emptyText}</div>}
       </section>
     )
   }

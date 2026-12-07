@@ -20,10 +20,10 @@
 
 :root .bp-spot-body { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px; }
 :root .bp-spot-head { min-height: 84px; padding-right: 140px; }
-:root .bp-spot-eyebrow { display: inline-flex; border-radius: 999px; background: var(--spot-action); color: var(--spot-ink); padding: 4px 12px; font-size: 15px; font-weight: 800; }
-:root .bp-spot-title { margin: 4px 0 0; font-size: 24px; font-weight: 900; line-height: 1.15; color: inherit; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-:root .bp-spot-text { margin: 8px 0 0; max-width: 36rem; font-size: 16px; line-height: 1.5; color: inherit; }
-:root .bp-spot-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; padding: 8px 20px; background: #ffffff; color: var(--spot-ink); font-size: 16px; font-weight: 800; text-decoration: none; }
+:root .bp-spot-eyebrow { display: inline-flex; border-radius: 999px; background: var(--spot-action); color: var(--spot-ink); padding: 4px 12px; font-size: var(--fs-meta); font-weight: 800; }
+:root .bp-spot-title { margin: 4px 0 0; font-size: 1.5rem; font-weight: 900; line-height: 1.15; color: inherit; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+:root .bp-spot-text { margin: 8px 0 0; max-width: 36rem; font-size: 1rem; line-height: 1.5; color: inherit; }
+:root .bp-spot-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; padding: 8px 20px; background: #ffffff; color: var(--spot-ink); font-size: 1rem; font-weight: 800; text-decoration: none; }
 :root .bp-spot-cta:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 :root .bp-spot[data-tone="cream"] .bp-spot-cta { background: var(--spot-navy); color: #ffffff; }
 :root .bp-spot[data-tone="cream"] .bp-spot-cta:focus-visible { outline-color: var(--spot-navy); }
@@ -34,7 +34,7 @@
   :root .bp-spot { min-height: 220px; }
   :root .bp-spot-body { max-width: 62%; padding: 24px; align-items: flex-start; }
   :root .bp-spot-head { min-height: 0; padding-right: 0; }
-  :root .bp-spot-title { margin-top: 12px; font-size: 28px; }
+  :root .bp-spot-title { margin-top: 12px; font-size: var(--fs-title); }
   :root .bp-spot-cta { min-height: 48px; }
   :root .bp-spot-art { inset: 0 0 0 auto; width: 38%; height: auto; }
   :root .bp-spot-art img { height: 86%; }

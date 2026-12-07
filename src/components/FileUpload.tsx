@@ -57,7 +57,7 @@ export function FileUpload({ label, accept, typesText, maxMB = 10, maxFiles = 5,
   )
   return (
     <div className="bp-field">
-      <span style={{ fontSize: 15, fontWeight: 700 }}>{label}</span>
+      <span style={{ fontSize: '0.9375rem', fontWeight: 700 }}>{label}</span>
       {inputs}
       {phone ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -69,7 +69,7 @@ export function FileUpload({ label, accept, typesText, maxMB = 10, maxFiles = 5,
           onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files) }}>
           <Upload size={28} aria-hidden="true" style={{ color: 'var(--c-muted)' }} />
           <span>Drop files here or <span style={{ color: 'var(--c-signal-text)', textDecoration: 'underline', textUnderlineOffset: 3 }}>choose files</span></span>
-          <span className="bp-help" style={{ fontSize: 15, fontWeight: 600 }}>{typesText}, up to {maxMB} MB each, {maxFiles} files at most</span>
+          <span className="bp-help" style={{ fontSize: '0.9375rem', fontWeight: 600 }}>{typesText}, up to {maxMB} MB each, {maxFiles} files at most</span>
         </button>
       )}
       {items.length > 0 && (
@@ -78,10 +78,10 @@ export function FileUpload({ label, accept, typesText, maxMB = 10, maxFiles = 5,
             <li key={it.id} className="bp-file" data-error={it.state === 'error' || undefined}>
               <span className="bp-file-thumb" style={it.previewUrl ? { backgroundImage: `url(${it.previewUrl})` } : undefined}>{!it.previewUrl && (it.file.name.split('.').pop()?.toUpperCase() ?? <FileText size={18} />)}</span>
               <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <span style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}><span style={{ fontSize: 16, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.file.name}</span><span className="bp-help" style={{ whiteSpace: 'nowrap' }}>{fmtSize(it.file.size)}</span></span>
+                <span style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}><span style={{ fontSize: '1rem', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.file.name}</span><span className="bp-help" style={{ whiteSpace: 'nowrap' }}>{fmtSize(it.file.size)}</span></span>
                 {it.state === 'uploading' && <span className="bp-progress" style={{ height: 6 }} role="progressbar" aria-valuenow={it.progress ?? 0}><span style={{ width: `${it.progress ?? 0}%` }} /></span>}
-                {it.state === 'done' && <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--v-pos)' }}>Uploaded</span>}
-                {it.state === 'error' && <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--v-crit)' }}>{it.error}</span>}
+                {it.state === 'done' && <span style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--v-pos)' }}>Uploaded</span>}
+                {it.state === 'error' && <span style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--v-crit)' }}>{it.error}</span>}
               </span>
               <Button variant="quiet" onClick={() => onRemove(it.id)}>{it.state === 'uploading' ? 'Cancel' : 'Remove'}</Button>
             </li>

@@ -58,7 +58,7 @@ export function Activity({ entries, contactName, contactPhone, onSend, unread }:
   return (
     <section aria-label="Activity" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <h3 style={{ flex: 1, margin: 0, fontSize: 17, fontWeight: 800 }}>Activity{unread ? <span className="bp-count" style={{ marginLeft: 8, background: 'var(--c-selected)' }}>{unread} new</span> : null}</h3>
+        <h3 style={{ flex: 1, margin: 0, fontSize: '1.0625rem', fontWeight: 800 }}>Activity{unread ? <span className="bp-count" style={{ marginLeft: 8, background: 'var(--c-selected)' }}>{unread} new</span> : null}</h3>
         <Segmented label="Show" value={filter} onChange={setFilter} options={FILTERS} />
       </div>
       <ol className="bp-activity" style={{ listStyle: 'none', margin: 0, padding: 0 }}>

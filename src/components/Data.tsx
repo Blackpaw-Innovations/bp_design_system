@@ -88,7 +88,7 @@ export function ColumnFilter({ label, options, value, onChange, range, onRange }
   const active = (value.length > 0 && value.length < options.length) || (range && (range[0] != null || range[1] != null))
   const body = (
     <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 2 }}>
-      <p style={{ margin: '2px 4px 6px', fontSize: 15, fontWeight: 800 }}>Show {label.toLowerCase()} that are</p>
+      <p style={{ margin: '2px 4px 6px', fontSize: '0.9375rem', fontWeight: 800 }}>Show {label.toLowerCase()} that are</p>
       {options.map((o) => (
         <div key={o.value} style={{ display: 'flex', alignItems: 'center' }}>
           <span style={{ flex: 1 }}><Checkbox checked={value.includes(o.value)} onChange={(on) => onChange(on ? [...value, o.value] : value.filter((x) => x !== o.value))} label={o.label} /></span>
@@ -97,7 +97,7 @@ export function ColumnFilter({ label, options, value, onChange, range, onRange }
       ))}
       {onRange && (
         <div style={{ borderTop: '1px solid var(--c-border)', marginTop: 6, paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span style={{ fontSize: 15, fontWeight: 700 }}>Or a range</span>
+          <span style={{ fontSize: '0.9375rem', fontWeight: 700 }}>Or a range</span>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             {[0, 1].map((i) => <div key={i} className="bp-control" style={{ flex: 1, minHeight: 40 }}><input inputMode="numeric" aria-label={i ? 'Max' : 'Min'} placeholder={i ? 'Max' : 'Min'} value={range?.[i] ?? ''} onChange={(e) => { const n = e.target.value === '' ? null : Number(e.target.value.replace(/\D/g, '')); const r: [number | null, number | null] = [range?.[0] ?? null, range?.[1] ?? null]; r[i] = n; onRange(r) }} /></div>)}
           </div>
@@ -167,13 +167,13 @@ export const CHART_SERIES = ['var(--c-series-1)', 'var(--c-series-2)', 'var(--c-
  * No history: "First month of data".
  */
 export function Comparison({ change, vs, goodWhen = 'up', unit = '%', noHistory, sameLabel = 'Same as last month' }: { change?: number; vs: string; goodWhen?: 'up' | 'down'; unit?: '%' | ''; noHistory?: boolean; sameLabel?: string }) {
-  if (noHistory || change == null) return <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--c-muted)' }}>First month of data</span>
-  if (unit === '%' && Math.abs(change) < 1) return <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--c-muted)' }}>{sameLabel}</span>
+  if (noHistory || change == null) return <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--c-muted)' }}>First month of data</span>
+  if (unit === '%' && Math.abs(change) < 1) return <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--c-muted)' }}>{sameLabel}</span>
   const up = change > 0
   const good = up === (goodWhen === 'up')
   const Icon = up ? ArrowUpRight : ArrowDownRight
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 700, color: good ? 'var(--v-pos)' : 'var(--v-crit)' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.9375rem', fontWeight: 700, color: good ? 'var(--v-pos)' : 'var(--v-crit)' }}>
       <Icon size={16} strokeWidth={2.6} aria-hidden="true" />{up ? '+' : '−'}{Math.abs(change)}{unit} vs {vs}
       <span className="sr-only">{good ? '(better)' : '(worse)'}</span>
     </span>
@@ -188,7 +188,7 @@ export function SplitBar({ parts }: { parts: { label: string; value: number; dis
       <div style={{ display: 'flex', height: 14, borderRadius: 999, overflow: 'hidden', gap: 3 }} role="img" aria-label={parts.map((p) => `${p.display} ${p.label}`).join(', ')}>
         {parts.map((p, i) => <span key={p.label} style={{ width: `${(p.value / total) * 100}%`, background: CHART_SERIES[i] }} />)}
       </div>
-      <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', fontSize: 15, color: 'var(--c-ink)' }}>
+      <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', fontSize: '0.9375rem', color: 'var(--c-ink)' }}>
         {parts.map((p, i) => <span key={p.label} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span style={{ width: 10, height: 10, borderRadius: 3, background: CHART_SERIES[i] }} /><b>{p.display}</b> {p.label}</span>)}
       </div>
     </div>
@@ -212,7 +212,7 @@ export function Steps({ steps, orientation = 'horizontal', onOpen }: { steps: St
   if (steps.length < 3 || steps.length > 6) console.warn('[@blackpaw/ui] Steps: 3–6 steps. Under 3 use one page; over 6 group them.')
   if (phone) return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <span style={{ fontSize: 15, fontWeight: 700 }}>Step {cur + 1} of {steps.length}</span>
+      <span style={{ fontSize: '0.9375rem', fontWeight: 700 }}>Step {cur + 1} of {steps.length}</span>
       <div className="bp-steps-phone" aria-hidden="true">{steps.map((s, i) => <span key={i} data-state={s.state} />)}</div>
     </div>
   )
@@ -221,7 +221,7 @@ export function Steps({ steps, orientation = 'horizontal', onOpen }: { steps: St
     <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' }}>
       {steps.map((s, i) => (
         <li key={s.label} className="bp-step" data-state={s.state} style={{ flexDirection: 'row', alignItems: 'flex-start', textAlign: 'left', minHeight: 60, gap: 12 }} aria-current={s.state === 'current' ? 'step' : undefined}>
-          {dot(s, i)}<span style={{ display: 'flex', flexDirection: 'column', paddingTop: 8 }}><span className="bp-step-label" style={{ fontSize: 16 }}>{s.label}</span><span className="bp-step-sub" style={{ fontSize: 13 }}>{s.sub ?? DEFAULT_SUB[s.state]}</span></span>
+          {dot(s, i)}<span style={{ display: 'flex', flexDirection: 'column', paddingTop: 8 }}><span className="bp-step-label" style={{ fontSize: '1rem' }}>{s.label}</span><span className="bp-step-sub" style={{ fontSize: '0.8125rem' }}>{s.sub ?? DEFAULT_SUB[s.state]}</span></span>
         </li>
       ))}
     </ol>
@@ -243,7 +243,7 @@ export function ProgressBar({ label, done, total, percent, tone }: { label: stri
   const text = percent != null ? `${Math.round(percent)}%` : `${done} of ${total}`
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><span style={{ flex: 1, fontSize: 16, fontWeight: 800 }}>{label}</span><span style={{ fontSize: 15, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{text}</span></div>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><span style={{ flex: 1, fontSize: '1rem', fontWeight: 800 }}>{label}</span><span style={{ fontSize: '0.9375rem', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{text}</span></div>
       <div className="bp-progress" data-tone={tone} role="progressbar" aria-label={label} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${Math.min(100, pct)}%` }} /></div>
     </div>
   )
@@ -282,9 +282,9 @@ export function AvatarGroup({ people, total, label }: { people: { name: string; 
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 14 }}>
       <span className="bp-avatar-group" style={{ display: 'inline-flex' }}>
         {people.slice(0, 3).map((p) => <Avatar key={p.id ?? p.name} {...p} size={32} />)}
-        {n > 3 && <span className="bp-avatar" style={{ width: 32, height: 32, background: 'var(--c-sunken)', color: 'var(--c-ink)', fontSize: 13 }}>+{n - 3}</span>}
+        {n > 3 && <span className="bp-avatar" style={{ width: 32, height: 32, background: 'var(--c-sunken)', color: 'var(--c-ink)', fontSize: '0.8125rem' }}>+{n - 3}</span>}
       </span>
-      {label && <span className="bp-help" style={{ fontSize: 15 }}>{label}</span>}
+      {label && <span className="bp-help" style={{ fontSize: '0.9375rem' }}>{label}</span>}
     </span>
   )
 }
@@ -293,7 +293,7 @@ export function PersonRow({ name, id, src, sub, action }: { name: string; id?: s
   return (
     <div className="bp-person">
       <Avatar name={name} id={id} src={src} size={40} />
-      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}><span style={{ fontSize: 16, fontWeight: 800 }}>{name}</span>{sub && <span className="bp-help" style={{ fontSize: 15 }}>{sub}</span>}</span>
+      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}><span style={{ fontSize: '1rem', fontWeight: 800 }}>{name}</span>{sub && <span className="bp-help" style={{ fontSize: '0.9375rem' }}>{sub}</span>}</span>
       {action && <Button variant="quiet" onClick={action.onClick}>{action.label}</Button>}
     </div>
   )
