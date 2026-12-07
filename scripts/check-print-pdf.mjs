@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { chromium } from 'playwright'
-import { renderDocument } from '../src/lib/printDocument.ts'
+import { renderDocument, fitRollPaper } from '../src/lib/printDocument.ts'
 
 const branding = { name: 'Kilimani Heights Ltd', address: 'Argwings Kodhek Rd, Nairobi', phone: '0712 345 678', email: 'accounts@example.co.ke', kraPin: 'P051234567X', accent: '#1E3A7A' }
 const row = (i) => ({ date: `${(i % 28) + 1} Nov 2026`, ref: `INV-${String(1000 + i)}`, desc: `Rent and service charge, unit ${i + 1}`, amount: `KES ${(25000 + i * 150).toLocaleString('en-KE')}` })
@@ -18,11 +18,13 @@ const doc = (n) => renderDocument({
 const SHORT = 4, LONG = 26 // LONG is tuned to just spill onto a second page
 
 let lastHeightMm = 0
-const browser = await chromium.launch()
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {})
 const page = await browser.newPage({ viewport: { width: 794, height: 1123 } }) // A4 at 96 dpi
 const pages = async (html, name) => {
   await page.setContent(html, { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
+  // what printDocument() does in the print window; under the apps' CSP only the app's own script can do it
+  await page.evaluate(`(${fitRollPaper.toString()})(document)`)
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true })
   if (process.env.OUT) writeFileSync(`${process.env.OUT}/${name}.pdf`, pdf)
   const raw = pdf.toString('latin1')

@@ -173,7 +173,7 @@ function paperStyle(paper: DocumentPaper = "a4") {
   @page { size: A4 landscape; }
   .page { max-width: 1120px; }`;
   if (paper === "roll80") return `
-  @page { size: 80mm 297mm; margin: 0; } /* fallback only: ROLL_FIT below measures the slip and sets the real height (Chrome ignores "auto") */
+  @page { size: 80mm 297mm; margin: 0; } /* fallback only: fitRollPaper() measures the slip and sets the real height (Chrome ignores "auto") */
   body { font-size: 11px; padding: 12px 8px; }
   .page { max-width: 302px; padding: 4mm; }
   .doc-accent-stripe { display: none; }
@@ -408,7 +408,7 @@ export function buildDocumentHtml(opts: {
     ? `<p class="doc-tax">Not a tax invoice. The KRA tax invoice (eTIMS) is not connected yet.</p>`
     : "";
 
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeDoc(opts.title)}</title><style>${documentStyle(accent, opts.assetBase ?? '', opts.paper, opts.branding.inkSaver, footerMm)}</style></head><body><table class="doc-frame"><thead><tr><td><div class="doc-frame-space"></div></td></tr></thead><tfoot><tr><td><div class="doc-frame-foot"></div></td></tr></tfoot><tbody><tr><td><div class="page">
+  return `<!DOCTYPE html><html data-paper="${opts.paper ?? "a4"}"><head><meta charset="utf-8"><title>${escapeDoc(opts.title)}</title><style>${documentStyle(accent, opts.assetBase ?? '', opts.paper, opts.branding.inkSaver, footerMm)}</style></head><body><table class="doc-frame"><thead><tr><td><div class="doc-frame-space"></div></td></tr></thead><tfoot><tr><td><div class="doc-frame-foot"></div></td></tr></tfoot><tbody><tr><td><div class="page">
     <div class="doc-accent-stripe"></div>
     <div class="doc-header">
       <div>
@@ -438,14 +438,22 @@ export function buildDocumentHtml(opts: {
         <span>Generated with <a href="https://hakiqa.com/" target="_blank" rel="noopener noreferrer"><strong>Hakiqa</strong></a> · hakiqa.com</span>
       </div>`}
     </div>
-  </div></td></tr></tbody></table>${opts.paper === "roll80" ? ROLL_FIT : ""}</body></html>`;
+  </div></td></tr></tbody></table></body></html>`;
 }
 
-// Thermal slips: size the paper to the printed content, so an 80 mm receipt is not followed by blank roll. Measured
-// as the .page box (302 px = 80 mm wide on screen and paper, footer inside it) plus the two 4 mm frame spaces, less
-// the ~2 mm the screen box runs taller than print; re-measured once the fonts land.
-// ponytail: needs scripts; a sandboxed no-script iframe falls back to the 297 mm page above.
-const ROLL_FIT = `<script>(function(){function fit(){var p=document.querySelector(".page");if(!p)return;var h=Math.ceil(p.getBoundingClientRect().height*25.4/96)+6;var el=document.getElementById("roll-fit")||document.head.appendChild(document.createElement("style"));el.id="roll-fit";el.textContent="@page{size:80mm "+h+"mm;margin:0}";}fit();if(document.fonts)document.fonts.ready.then(fit);})();</script>`;
+/** Thermal slips: sizes the paper to the printed content, so an 80 mm receipt is not followed by blank roll. Call it on
+ * the print window's document (after fonts load) before print(). It runs as the app's own script on purpose: an inline
+ * script in the document is blocked by the apps' CSP (script-src 'self'), which the about:blank print window inherits.
+ * Measured as the .page box (302 px = 80 mm on screen and paper, footer inside it) plus the two 4 mm frame spaces, less
+ * the ~2 mm the screen box runs taller than print. No-op for A4. */
+export function fitRollPaper(doc: Document): void {
+  const page = doc.querySelector(".page");
+  if (doc.documentElement.dataset.paper !== "roll80" || !page) return;
+  const mm = Math.ceil((page.getBoundingClientRect().height * 25.4) / 96) + 6;
+  const style = doc.getElementById("roll-fit") ?? doc.head.appendChild(doc.createElement("style"));
+  style.id = "roll-fit";
+  style.textContent = `@page{size:80mm ${mm}mm;margin:0}`;
+}
 
 /** Waits for the print document's own fonts to finish loading (bounded to
  * 1.5s so a font-loading hiccup degrades to the system-font fallback
@@ -484,6 +492,7 @@ export function printDocument(input: string | DocumentSpec, title?: string) {
   win.document.title = title;
   win.document.close();
   waitForFonts(win.document).then(() => {
+    fitRollPaper(win.document);
     win.focus();
     win.print();
     win.onafterprint = () => win.close();
@@ -556,6 +565,8 @@ const formatMoney = (n: number, currency?: string) => { const f = figure(n); con
 
 /** One dotted-leader row: label ....... value. Both are escaped. */
 export function leader(label: string, value: string, className = ""): string {
+  // No value (a note, a heading line): just the text, no dots running to nothing.
+  if (!String(value ?? "").trim()) return `<div class="doc-ld${className ? ` ${className}` : ""}"><span>${escapeDoc(label)}</span></div>`;
   return `<div class="doc-ld${className ? ` ${className}` : ""}"><span>${escapeDoc(label)}</span><i></i><b>${escapeDoc(value)}</b></div>`;
 }
 

@@ -34,7 +34,7 @@ assert.ok(saver.includes('Ink saver'), 'ink saver style present')
 assert.ok(!renderDocument({ kind: 'Receipt', title: 'R', branding: { name: 'x' } }).includes('Ink saver'), 'off by default')
 console.log('accent: ok')
 // v1.53.0 print fixes: footer reserved in the repeating frame, square table heads, short columns don't wrap, tax lines.
-import { renderZReport, receiptItems, barcodeSvg, documentStamp } from '../src/lib/printDocument.ts'
+import { renderZReport, receiptItems, barcodeSvg, documentStamp, leader } from '../src/lib/printDocument.ts'
 const inv = renderDocument({ kind: 'Invoice', title: 'I', branding: { name: 'x', kraPin: 'P051234567X' },
   columns: [{ key: 'ref', label: 'Ref' }, { key: 'desc', label: 'Description' }],
   lines: [{ ref: 'INV-0001', desc: 'A long description that is allowed to wrap onto a second line' }] })
@@ -72,6 +72,7 @@ assert.ok(!/<img[^>]*favicon/.test(rcp) && rcp.includes('Generated with'), 'prom
 assert.ok(!rcp.includes('class="doc-sub"'), 'title equal to the doc type is not repeated')
 assert.ok(renderDocument({ kind: 'Statement', title: 'Owner statement', branding: { name: 'x' } }).includes('class="doc-sub">Owner statement'))
 assert.equal(documentStamp(new Date('2026-12-02T07:00:00Z')), '2 Dec 2026, 10:00', 'Kenya time, one style')
-assert.ok(rcp.includes('Generated ' + documentStamp().slice(0, 6)) && rcp.includes('roll-fit'), 'roll80 carries the fit script')
-assert.ok(!renderDocument({ kind: 'Receipt', title: 'R', branding: { name: 'x' } }).includes('roll-fit'), 'A4 has no fit script')
+assert.ok(rcp.includes('Generated ' + documentStamp().slice(0, 6)) && rcp.includes('data-paper="roll80"') && !rcp.includes('<script'), 'roll80 is marked for fitRollPaper, no inline script (the apps CSP blocks it)')
+assert.ok(renderDocument({ kind: 'Receipt', title: 'R', branding: { name: 'x' } }).includes('data-paper="a4"'), 'A4 marked a4')
+assert.ok(!leader('A note', '').includes('<i>'), 'empty value: no leader dots')
 console.log('print v1.53: ok')
