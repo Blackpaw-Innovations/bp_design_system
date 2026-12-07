@@ -60,7 +60,7 @@ export function ResourceDay({ resources, bookings, open = '08:00', close = '18:0
   return (
     <div className="bp-cal" style={{ gridTemplateColumns: `64px repeat(${resources.length}, minmax(0, 1fr))` }}>
       <span style={{ borderBottom: '1px solid var(--c-border)' }} />
-      {resources.map((r) => <div key={r.key} style={{ padding: '10px 12px', borderLeft: '1px solid var(--c-border)', borderBottom: '1px solid var(--c-border)', display: 'flex', flexDirection: 'column' }}><span style={{ fontSize: 16, fontWeight: 800 }}>{r.label}</span>{r.sub && <span className="bp-help" style={{ fontSize: 13 }}>{r.sub}</span>}</div>)}
+      {resources.map((r) => <div key={r.key} style={{ padding: '10px 12px', borderLeft: '1px solid var(--c-border)', borderBottom: '1px solid var(--c-border)', display: 'flex', flexDirection: 'column' }}><span style={{ fontSize: '1rem', fontWeight: 800 }}>{r.label}</span>{r.sub && <span className="bp-help" style={{ fontSize: '0.8125rem' }}>{r.sub}</span>}</div>)}
       <div style={{ position: 'relative', height: h }} aria-hidden="true">{hours.slice(1).map((m) => <span key={m} className="bp-cal-hour" style={{ top: y(hm(m)) }}>{hm(m)}</span>)}</div>
       {resources.map((r) => (
         <div key={r.key} className="bp-cal-col" style={{ height: h }}
@@ -91,9 +91,9 @@ export function Agenda({ bookings, resources, onOpen }: { bookings: Booking[]; r
     <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {list.map((b) => (
         <li key={b.id} style={{ display: 'flex', gap: 10 }}>
-          <span style={{ width: 48, flex: 'none', paddingTop: 10, fontSize: 13, fontWeight: 700, color: 'var(--c-muted)', fontVariantNumeric: 'tabular-nums' }}>{b.start}</span>
+          <span style={{ width: 48, flex: 'none', paddingTop: 10, fontSize: '0.8125rem', fontWeight: 700, color: 'var(--c-muted)', fontVariantNumeric: 'tabular-nums' }}>{b.start}</span>
           <button type="button" className="bp-block" data-tone={b.tone} style={{ position: 'static', flex: 1, padding: '10px 12px', borderRadius: 12 }} onClick={() => onOpen(b.id)}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span className="bp-block-title" style={{ flex: 1, fontSize: 15 }}>{b.title}</span>{b.attention && <span className="bp-attn-dot" style={{ width: 9, height: 9 }} />}</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span className="bp-block-title" style={{ flex: 1, fontSize: '0.9375rem' }}>{b.title}</span>{b.attention && <span className="bp-attn-dot" style={{ width: 9, height: 9 }} />}</span>
             <span className="bp-block-time">{name(b.resource)}{b.sub ? ` · ${b.sub}` : ''} · until {b.end}</span>
           </button>
         </li>
@@ -106,9 +106,9 @@ export function Agenda({ bookings, resources, onOpen }: { bookings: Booking[]; r
 export function MonthCell({ day, count, attention, today }: { day: number; count?: number; attention?: number; today?: boolean }) {
   return (
     <div style={{ minHeight: 78, padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 4, background: today ? 'var(--c-selected)' : undefined }}>
-      <span style={{ fontSize: 15, fontWeight: today ? 900 : 700, color: today ? 'var(--c-signal-text)' : 'var(--c-ink)' }}>{day}</span>
-      {count ? <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--c-signal-text)' }}>{count} {count === 1 ? 'booking' : 'bookings'}</span> : null}
-      {attention ? <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, fontWeight: 700 }}><span className="bp-attn-dot" style={{ width: 7, height: 7, boxShadow: 'none' }} />{attention} {attention === 1 ? 'needs' : 'need'} you</span> : null}
+      <span style={{ fontSize: '0.9375rem', fontWeight: today ? 900 : 700, color: today ? 'var(--c-signal-text)' : 'var(--c-ink)' }}>{day}</span>
+      {count ? <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--c-signal-text)' }}>{count} {count === 1 ? 'booking' : 'bookings'}</span> : null}
+      {attention ? <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.8125rem', fontWeight: 700 }}><span className="bp-attn-dot" style={{ width: 7, height: 7, boxShadow: 'none' }} />{attention} {attention === 1 ? 'needs' : 'need'} you</span> : null}
     </div>
   )
 }

@@ -1,5 +1,7 @@
 import { useCallback, useId, useMemo, useState, type ReactNode } from 'react'
 import { Info } from 'lucide-react'
+import { Segmented } from './Form'
+import { getTextSize, setTextSize, type TextSize } from '../lib/textSize'
 
 /**
  * Settings (v1.21, made premium in v1.38.0, 19 Nov 2026, audit round 4). Every settings page in every vertical:
@@ -125,4 +127,18 @@ export function useSettingsDraft<T extends Record<string, unknown>>(saved: T) {
   const set = useCallback(<K extends keyof T>(key: K, value: T[K]) => setEdits((e) => ({ ...e, [key]: value })), [])
   const discard = useCallback(() => setEdits({}), [])
   return { draft, set, changes, discard }
+}
+
+/**
+ * Text size (row 22, 7 Dec 2026): one row for every app's Settings and My account. Standard / Large / Larger,
+ * saved on this device and applied at once (no Save). Put TEXT_SIZE_BOOT_SCRIPT in index.html so it holds from first paint.
+ */
+export function TextSizeRow({ label = 'Text size', hint = 'Makes all the writing in the app bigger on this device. Starts at your phone’s own text size.' }: { label?: string; hint?: string }) {
+  const [size, setSize] = useState<TextSize>(() => getTextSize())
+  return (
+    <SettingRow label={label} hint={hint}>
+      <Segmented label={label} value={size} onChange={(v) => { setTextSize(v); setSize(v) }} hideIconsOnPhone={false}
+        options={[{ value: 'standard', label: 'Standard' }, { value: 'large', label: 'Large' }, { value: 'larger', label: 'Larger' }]} />
+    </SettingRow>
+  )
 }

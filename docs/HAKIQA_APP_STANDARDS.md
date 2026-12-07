@@ -70,7 +70,8 @@ There is one design system for Hakiqa apps: **`@blackpaw/ui`** (repo `bp_design_
 ## 4 · Type
 
 - **Urbanist everywhere in apps.** Manrope is retired. (CSS + check)
-- **Scale:** page headline 26–34px at weight 900. Section title 20–22px at weight 800. Body 15–16px. Labels, chips, tabs and table headers 15px at weight 600–700. Nothing below 13px. (CSS + check)
+- **Scale:** page headline 26–34px at weight 900. Section title 20–22px at weight 800. Body 17px (`--fs-body`). Labels, chips, tabs, help text and table headers 15px (`--fs-meta`) at weight 600–700. Nothing a person reads below 15px; only dense tables, chart axes and badge glyphs use `--fs-dense` (13px). Help and sub text are full ink, not grey. (CSS + check)
+- **Text size (v1.56, 7 Dec 2026):** every size is rem, never px, so one root size scales the app. `html[data-text-size="standard|large|larger"]` = 100% / 115% / 130%. Each app puts `TEXT_SIZE_BOOT_SCRIPT` in index.html `<head>` and `<TextSizeRow />` in Settings and My account; with no saved choice it follows the phone's own text size (iOS `-apple-system-body`).
 - **Sentence case everywhere.** No `uppercase` and no wide tracking. Use `data-caps` only for codes such as a number plate. (CSS + check)
 - **Figures use tabular numbers.**
 

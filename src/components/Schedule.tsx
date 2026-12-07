@@ -195,7 +195,7 @@ export function Schedule(p: ScheduleProps) {
       {view === 'week' && (phone ? <WeekList {...shared} start={wk} /> : <WeekView {...shared} start={wk} heat={p.heat} />)}
       {view === 'month' && <MonthView {...shared} month={date} phone={phone} onPick={onDate} onDay={(d) => { onDate(d); onView('day') }} />}
 
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: 13, fontWeight: 600, color: 'var(--c-muted)' }}>
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)' }}>
         {view === 'week' && !phone && p.heat?.some((r) => r.some((v) => v > 0)) && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Swatch color="color-mix(in srgb, var(--sched-1) 14%, transparent)" />{p.heatLabel ?? 'Shading = how busy it usually is at that hour'}</span>}
         {view === 'month' && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Swatch color="color-mix(in srgb, var(--c-signal) 22%, var(--c-surface))" />Darker day = more booked</span>}
         {view === 'month' && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Swatch color="var(--sched-1)" round />Dots = {noun.many}, by type</span>}
@@ -238,12 +238,12 @@ function AllDayChips({ list, color, onOpen, selectedId, max }: { list: ScheduleI
         <button key={i.id} type="button" onClick={() => onOpen(i.id)} aria-pressed={selectedId === i.id} title={[i.title, i.sub].filter(Boolean).join(' · ')}
           aria-label={`${i.title}, all day${i.sub ? `, ${i.sub}` : ''}`}
           style={{ minHeight: 28, padding: '3px 8px 3px 9px', borderRadius: 8, border: '1px solid var(--c-border)', background: 'var(--c-surface)', color: 'var(--c-ink)', textAlign: 'left', cursor: 'pointer',
-            fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+            fontSize: '0.8125rem', fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
             boxShadow: `inset 3px 0 0 ${color(i.type)}`, outline: selectedId === i.id ? '2px solid var(--c-signal)' : undefined }}>
           {i.title}
         </button>
       ))}
-      {max && list.length > max && <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--c-muted)', paddingLeft: 4 }}>+{list.length - max} more</span>}
+      {max && list.length > max && <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--c-muted)', paddingLeft: 4 }}>+{list.length - max} more</span>}
     </div>
   )
 }
@@ -279,15 +279,15 @@ function DayView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour,
     <div style={{ position: 'relative', height: top, minWidth: 0 }}>
       {segs.map((s) => s.kind === 'hour' ? (
         <div key={`h${s.h}`} style={{ position: 'absolute', top: s.top, left: 0, right: 0, height: HOUR_PX }}>
-          <span style={{ position: 'absolute', left: 0, top: 4, width: 52, fontSize: 13, fontWeight: 600, color: 'var(--c-muted)' }}>{hourLabel(s.h)}</span>
+          <span style={{ position: 'absolute', left: 0, top: 4, width: 52, fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)' }}>{hourLabel(s.h)}</span>
           <button type="button" aria-label={onAdd ? `Add a ${noun.one} at ${hourLabel(s.h)}` : undefined} disabled={!onAdd} tabIndex={onAdd ? 0 : -1}
             onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); onAdd?.(at(date, s.h * 60 + (e.clientY - r.top > r.height / 2 ? 30 : 0))) }}
             style={{ position: 'absolute', left: 60, right: 0, top: 0, bottom: 0, border: 0, borderTop: '1px solid var(--c-border)', background: 'transparent', cursor: onAdd ? 'copy' : 'default', padding: 0 }} />
         </div>
       ) : (
         <div key={`g${s.from}`} style={{ position: 'absolute', top: s.top, left: 0, right: 0, height: GAP_PX }}>
-          <span aria-hidden="true" style={{ position: 'absolute', left: 4, top: 12, fontSize: 15, fontWeight: 800, color: 'var(--c-muted)' }}>⋮</span>
-          <div style={{ position: 'absolute', left: 60, right: 0, top: 4, bottom: 4, borderRadius: 10, display: 'flex', alignItems: 'center', gap: 4, padding: '0 12px', fontSize: 13, fontWeight: 600, color: 'var(--c-muted)',
+          <span aria-hidden="true" style={{ position: 'absolute', left: 4, top: 12, fontSize: '0.9375rem', fontWeight: 800, color: 'var(--c-muted)' }}>⋮</span>
+          <div style={{ position: 'absolute', left: 60, right: 0, top: 4, bottom: 4, borderRadius: 10, display: 'flex', alignItems: 'center', gap: 4, padding: '0 12px', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)',
             background: 'repeating-linear-gradient(135deg, var(--c-sunken) 0 8px, transparent 8px 16px)' }}>
             {hourLabel(s.from)} – {hourLabel(s.to)} · no {noun.many}
             {onAdd && <>{' · '}<button type="button" onClick={() => onAdd(at(date, s.from * 60))} style={{ border: 0, background: 'none', padding: '8px 2px', font: 'inherit', fontWeight: 800, color: 'var(--c-signal-text)', textDecoration: 'underline', cursor: 'pointer' }}>add one</button></>}
@@ -306,8 +306,8 @@ function DayView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour,
               outline: selectedId === i.id ? '3px solid color-mix(in srgb, var(--c-signal) 55%, transparent)' : undefined, outlineOffset: 2, boxShadow: '0 1px 2px rgba(7,27,60,.12)' }}>
             {f !== null && <Ring fill={f} />}
             <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-              <span style={{ fontSize: 15, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.title} · {clock(i.start)}</span>
-              {i.sub && <span style={{ fontSize: 13, fontWeight: 600, opacity: .9, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.sub}</span>}
+              <span style={{ fontSize: '0.9375rem', fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.title} · {clock(i.start)}</span>
+              {i.sub && <span style={{ fontSize: '0.8125rem', fontWeight: 600, opacity: .9, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.sub}</span>}
             </span>
           </button>
         )
@@ -322,7 +322,7 @@ function DayView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour,
   const timeline = !allDay.length ? grid : (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
       <div style={{ display: 'grid', gridTemplateColumns: '60px minmax(0,1fr)', alignItems: 'start' }}>
-        <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--c-muted)', paddingTop: 5 }}>All day</span>
+        <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)', paddingTop: 5 }}>All day</span>
         <AllDayChips list={allDay} color={color} onOpen={onOpen} selectedId={selectedId} />
       </div>
       {grid}
@@ -357,8 +357,8 @@ function WeekView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour
           const today = sameDay(d, now)
           return (
             <div key={d.toISOString()} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-              <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>{fmt(d, { weekday: 'short' })}</span>
-              <span aria-current={today ? 'date' : undefined} style={{ width: 34, height: 34, borderRadius: 99, display: 'grid', placeItems: 'center', fontSize: 18, fontWeight: 800,
+              <span style={{ fontSize: '0.8125rem', fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-muted)' }}>{fmt(d, { weekday: 'short' })}</span>
+              <span aria-current={today ? 'date' : undefined} style={{ width: 34, height: 34, borderRadius: 99, display: 'grid', placeItems: 'center', fontSize: '1.125rem', fontWeight: 800,
                 background: today ? 'var(--sched-1)' : undefined, color: today ? '#fff' : 'var(--c-ink)' }}>{d.getDate()}</span>
             </div>
           )
@@ -366,7 +366,7 @@ function WeekView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour
       </div>
       {allDay.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: cols, padding: '6px 0', borderTop: '1px solid var(--c-border)' }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--c-muted)', paddingTop: 5 }}>All day</span>
+          <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)', paddingTop: 5 }}>All day</span>
           {days.map((d) => (
             <div key={d.toISOString()} style={{ padding: '0 4px', minWidth: 0 }}>
               <AllDayChips list={allDay.filter((i) => sameDay(i.start, d))} color={color} onOpen={onOpen} selectedId={selectedId} max={3} />
@@ -376,7 +376,7 @@ function WeekView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour
       )}
       <div style={{ display: 'grid', gridTemplateColumns: cols }}>
         <div>
-          {hours.map((h) => <span key={h} style={{ display: 'block', height: WEEK_PX, fontSize: 13, fontWeight: 600, color: 'var(--c-muted)', paddingTop: 2 }}>{hourLabel(h)}</span>)}
+          {hours.map((h) => <span key={h} style={{ display: 'block', height: WEEK_PX, fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)', paddingTop: 2 }}>{hourLabel(h)}</span>)}
         </div>
         {days.map((d, di) => {
           const dayList = list.filter((i) => sameDay(i.start, d))
@@ -402,7 +402,7 @@ function WeekView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour
                       display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 2, padding: '5px 6px 5px 9px', textAlign: 'left', cursor: 'pointer',
                       borderRadius: 8, border: '1px solid var(--c-border)', background: 'var(--c-surface)', color: 'var(--c-ink)', overflow: 'hidden',
                       boxShadow: `inset 3px 0 0 ${color(i.type)}, 0 1px 2px rgba(7,27,60,.08)`, outline: selectedId === i.id ? '2px solid var(--c-signal)' : undefined }}>
-                    <span style={{ fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.title} {clock(i.start)}</span>
+                    <span style={{ fontSize: '0.8125rem', fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.title} {clock(i.start)}</span>
                     {f !== null && <FillLine fill={f} />}
                   </button>
                 )
@@ -414,7 +414,7 @@ function WeekView({ items, color, now, onOpen, onAdd, noun, selectedId, openHour
           )
         })}
       </div>
-      {!inWeek.length && <p style={{ margin: '10px 0 0', fontSize: 15, fontWeight: 600, color: 'var(--c-muted)' }}>No {noun.many} this week.{onAdd ? ' Click an hour to add one.' : ''}</p>}
+      {!inWeek.length && <p style={{ margin: '10px 0 0', fontSize: '0.9375rem', fontWeight: 600, color: 'var(--c-muted)' }}>No {noun.many} this week.{onAdd ? ' Click an hour to add one.' : ''}</p>}
     </div>
   )
 }
@@ -430,8 +430,8 @@ function DayAgenda({ list, color, onOpen, selectedId }: { list: ScheduleItem[]; 
             <span style={{ width: 44, flex: 'none', fontSize: i.allDay ? 12 : 14, fontWeight: 800, fontVariantNumeric: 'tabular-nums', paddingTop: 2, color: i.allDay ? 'var(--c-muted)' : undefined }}>{when(i)}</span>
             <span style={{ width: 3, borderRadius: 2, background: color(i.type), flex: 'none' }} />
             <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, gap: 1 }}>
-              <span style={{ fontSize: 15, fontWeight: 800 }}>{i.title}</span>
-              <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--c-muted)' }}>{[i.sub, i.capacity ? `${i.booked ?? 0} of ${i.capacity}` : ''].filter(Boolean).join(' · ')}</span>
+              <span style={{ fontSize: '0.9375rem', fontWeight: 800 }}>{i.title}</span>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)' }}>{[i.sub, i.capacity ? `${i.booked ?? 0} of ${i.capacity}` : ''].filter(Boolean).join(' · ')}</span>
             </span>
           </button>
         </li>
@@ -448,8 +448,8 @@ function WeekList({ items, color, now, onOpen, noun, selectedId, start }: Shared
         const list = items.filter((i) => sameDay(i.start, d))
         return (
           <section key={d.toISOString()}>
-            <h3 style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 800, color: sameDay(d, now) ? 'var(--c-signal-text)' : 'var(--c-muted)' }}>{fmt(d, { weekday: 'long', day: 'numeric', month: 'short' })}</h3>
-            {list.length ? <DayAgenda list={list} color={color} onOpen={onOpen} selectedId={selectedId} /> : <p style={{ margin: 0, fontSize: 13, color: 'var(--c-muted)' }}>No {noun.many}</p>}
+            <h3 style={{ margin: '0 0 4px', fontSize: '0.8125rem', fontWeight: 800, color: sameDay(d, now) ? 'var(--c-signal-text)' : 'var(--c-muted)' }}>{fmt(d, { weekday: 'long', day: 'numeric', month: 'short' })}</h3>
+            {list.length ? <DayAgenda list={list} color={color} onOpen={onOpen} selectedId={selectedId} /> : <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--c-muted)' }}>No {noun.many}</p>}
           </section>
         )
       })}
@@ -473,9 +473,9 @@ function MonthView({ items, color, now, onOpen, onAdd, noun, selectedId, month, 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: phone ? 'minmax(0,1fr)' : 'minmax(0,1fr) 300px', gap: 16, alignItems: 'start' }}>
       <div role="grid" aria-label={fmt(month, { month: 'long', year: 'numeric' })} style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: phone ? 3 : 6 }}>
-        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w) => <span key={w} role="columnheader" style={{ fontSize: 13, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-muted)', padding: '0 4px' }}>{phone ? w[0] : w}</span>)}
+        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w) => <span key={w} role="columnheader" style={{ fontSize: '0.8125rem', fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-muted)', padding: '0 4px' }}>{phone ? w[0] : w}</span>)}
         {cells.map((d) => {
-          if (d.getMonth() !== month.getMonth()) return <span key={d.toISOString()} aria-hidden="true" style={{ padding: 8, fontSize: 15, fontWeight: 700, color: 'var(--c-border)' }}>{d.getDate()}</span>
+          if (d.getMonth() !== month.getMonth()) return <span key={d.toISOString()} aria-hidden="true" style={{ padding: 8, fontSize: '0.9375rem', fontWeight: 700, color: 'var(--c-border)' }}>{d.getDate()}</span>
           const list = byDay(d), l = load(list)
           const c = list.reduce((n, i) => n + (i.capacity ?? 0), 0), b = list.reduce((n, i) => n + (i.booked ?? 0), 0)
           const today = sameDay(d, now), sel = sameDay(d, month)
@@ -485,13 +485,13 @@ function MonthView({ items, color, now, onOpen, onAdd, noun, selectedId, month, 
               style={{ minHeight: phone ? 56 : 88, padding: phone ? 4 : 8, borderRadius: 10, display: 'flex', flexDirection: 'column', gap: 4, textAlign: 'left', cursor: 'pointer', color: 'var(--c-ink)',
                 border: sel ? '2px solid var(--sched-1)' : '1px solid var(--c-border)',
                 background: l ? `color-mix(in srgb, var(--c-signal) ${Math.round(5 + 20 * (l / max))}%, var(--c-surface))` : 'var(--c-surface)' }}>
-              <span style={{ width: 26, height: 26, borderRadius: 99, display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 800, marginLeft: -3, marginTop: -3,
+              <span style={{ width: 26, height: 26, borderRadius: 99, display: 'grid', placeItems: 'center', fontSize: '0.8125rem', fontWeight: 800, marginLeft: -3, marginTop: -3,
                 background: today ? 'var(--sched-1)' : undefined, color: today ? '#fff' : undefined }}>{d.getDate()}</span>
               <span style={{ flex: 1 }} />
               {list.length > 0 && (
                 <span aria-hidden="true" style={{ display: 'flex', gap: 3, alignItems: 'center', flexWrap: 'wrap' }}>
                   {list.slice(0, dots).map((i) => <span key={i.id} style={{ width: 7, height: 7, borderRadius: 99, background: color(i.type) }} />)}
-                  {list.length > dots && <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--c-muted)' }}>+{list.length - dots}</span>}
+                  {list.length > dots && <span style={{ fontSize: '0.8125rem', fontWeight: 800, color: 'var(--c-muted)' }}>+{list.length - dots}</span>}
                 </span>
               )}
               {c > 0 && <FillLine fill={Math.min(1, b / c)} track="color-mix(in srgb, var(--sched-1) 10%, transparent)" />}
@@ -501,8 +501,8 @@ function MonthView({ items, color, now, onOpen, onAdd, noun, selectedId, month, 
       </div>
       <aside style={{ border: '1px solid var(--c-border)', borderRadius: 16, padding: 16, background: 'var(--c-surface)', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>{fmt(month, { weekday: 'long', day: 'numeric', month: 'short' })}</h3>
-          <p style={{ margin: '2px 0 0', fontSize: 13, fontWeight: 600, color: 'var(--c-muted)' }}>
+          <h3 style={{ margin: 0, fontSize: '1.0625rem', fontWeight: 800 }}>{fmt(month, { weekday: 'long', day: 'numeric', month: 'short' })}</h3>
+          <p style={{ margin: '2px 0 0', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)' }}>
             {pickedList.length ? `${pickedList.length} ${pickedList.length === 1 ? noun.one : noun.many}${cap ? ` · ${booked} of ${cap} booked` : ''}` : `No ${noun.many} on this day`}
           </p>
         </div>

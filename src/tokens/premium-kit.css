@@ -45,21 +45,21 @@
 
 /* ── Money at strength ─────────────────────────────────────────── */
 :root .bp-pk-figure { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
-:root .bp-pk-figure > .cur { font-size: 13px; font-weight: 700; color: var(--c-muted); }
-:root .bp-pk-figure > .num { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--c-ink); }
-:root .bp-pk-figure[data-size="17"] > .num { font-size: 17px; }
+:root .bp-pk-figure > .cur { font-size: var(--fs-meta); font-weight: 700; color: var(--c-muted); }
+:root .bp-pk-figure > .num { font-size: var(--fs-section); font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+:root .bp-pk-figure[data-size="17"] > .num { font-size: var(--fs-body); }
 
 /* ── Hero (MoneyHero, CountHero, ProfileHero) on the incumbent .hero-card ── */
 :root .bp-pk-hero { margin-bottom: 16px; border-radius: 28px; padding: 24px 20px 16px; background: var(--pk-hero); color: var(--pk-on-hero); }
 :root[data-theme="dark"] .bp-pk-hero { border: 1px solid var(--pk-hero-edge); }
-:root .bp-pk-hero > .title { margin: 0 0 12px; font-size: 20px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+:root .bp-pk-hero > .title { margin: 0 0 12px; font-size: var(--fs-section); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
 :root .bp-pk-hero h1 { margin: 0; font-size: inherit; font-weight: inherit; }
 :root .bp-pk-hero .body { display: block; }
-:root .bp-pk-hero .floor { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 700; }
+:root .bp-pk-hero .floor { display: block; margin-bottom: 4px; font-size: var(--fs-meta); font-weight: 700; }
 :root .bp-pk-hero .figure { display: flex; align-items: baseline; gap: 8px; }
-:root .bp-pk-hero .figure > .cur { font-size: 17px; font-weight: 800; }
-:root .bp-pk-hero .figure > .num { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-:root .bp-pk-hero .caption { display: block; margin-top: 8px; font-size: 17px; font-weight: 600; }
+:root .bp-pk-hero .figure > .cur { font-size: var(--fs-body); font-weight: 800; }
+:root .bp-pk-hero .figure > .num { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+:root .bp-pk-hero .caption { display: block; margin-top: 8px; font-size: var(--fs-body); font-weight: 600; }
 :root .bp-pk-hero > .stats { margin-top: 20px; }
 /* Craft card (v1.33.0): a craft object on the right of the navy hero, the text kept clear of it; the page's one action inside. */
 :root .bp-pk-hero[data-craft] { position: relative; overflow: hidden; }
@@ -67,19 +67,19 @@
 :root .bp-pk-hero[data-craft]:has(> .stats) > .craft { top: 16px; transform: none; }
 :root .bp-pk-hero[data-craft] > :not(.craft):not(.stats) { position: relative; margin-right: clamp(88px, 26%, 168px); }
 :root .bp-pk-hero > .action { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-:root .bp-pk-pill { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--pk-on-hero-fill); color: var(--pk-on-hero); font-size: 13px; font-weight: 700; }
+:root .bp-pk-pill { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--pk-on-hero-fill); color: var(--pk-on-hero); font-size: var(--fs-meta); font-weight: 700; }
 :root .bp-pk-pill[data-chip] { max-width: 100%; border-radius: 16px; padding: 6px 12px; line-height: 1.375; }
-:root .bp-pk-headline { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 800; line-height: 1.25; }
+:root .bp-pk-headline { display: flex; align-items: center; gap: 12px; font-size: var(--fs-title); font-weight: 800; line-height: 1.25; }
 :root .bp-pk-headline > .tick { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 999px; background: var(--pk-on-hero-fill); }
 :root .bp-pk-progress { margin-top: 16px; }
-:root .bp-pk-progress > p { margin: 0; font-size: 13px; font-weight: 700; }
+:root .bp-pk-progress > p { margin: 0; font-size: var(--fs-meta); font-weight: 700; }
 :root .bp-pk-progress > .track { margin-top: 6px; height: 6px; overflow: hidden; border-radius: 999px; background: var(--pk-on-hero-line); }
 :root .bp-pk-progress > .track > div { height: 100%; border-radius: 999px; background: var(--pk-on-hero); transition: width 700ms; }
 :root .bp-pk-hero[data-profile] { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding: 24px 20px; }
 :root .bp-pk-hero[data-profile] > .ring { flex: none; box-shadow: 0 0 0 2px var(--pk-on-hero-ring); }
 :root .bp-pk-hero[data-profile] > .who { min-width: 0; }
-:root .bp-pk-hero[data-profile] h2 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; color: var(--pk-on-hero); overflow-wrap: anywhere; }
-:root .bp-pk-hero[data-profile] .detail { margin: 4px 0 0; font-size: 15px; color: var(--pk-on-hero); overflow-wrap: anywhere; }
+:root .bp-pk-hero[data-profile] h2 { margin: 0; font-size: var(--fs-title); font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; color: var(--pk-on-hero); overflow-wrap: anywhere; }
+:root .bp-pk-hero[data-profile] .detail { margin: 4px 0 0; font-size: var(--fs-body); color: var(--pk-on-hero); overflow-wrap: anywhere; }
 
 /* ── StatStrip ─────────────────────────────────────────────────── */
 :root .bp-pk-strip { display: grid; gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid var(--c-border); }
@@ -91,8 +91,8 @@
 :root .bp-pk-strip[data-navy] :is(a, button).bp-pk-strip-item:hover { background: var(--pk-on-hero-hover); }
 :root .bp-pk-strip[data-navy] :is(a, button).bp-pk-strip-item:active { background: var(--pk-on-hero-fill); }
 :root .bp-pk-strip[data-navy] :is(a, button).bp-pk-strip-item:focus-visible { outline-color: var(--pk-on-hero); }
-:root .bp-pk-strip dt { display: flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 700; color: var(--c-muted); }
-:root .bp-pk-strip dd { margin: 4px 0 0; font-size: 20px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+:root .bp-pk-strip dt { display: flex; align-items: center; gap: 2px; font-size: var(--fs-meta); font-weight: 700; color: var(--c-muted); }
+:root .bp-pk-strip dd { margin: 4px 0 0; font-size: var(--fs-section); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--c-ink); }
 :root .bp-pk-strip[data-navy] :is(dt, dd) { color: var(--pk-on-hero); }
 
 /* ── Cards: needs you, done, groups, slips, empty ─────────────── */
@@ -101,10 +101,10 @@
 :root .bp-pk-lead { margin-bottom: 16px; padding: 16px; }
 :root .bp-pk-lead > .row { display: flex; align-items: flex-start; gap: 12px; }
 :root .bp-pk-lead .text { min-width: 0; flex: 1; }
-:root .bp-pk-lead h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--c-ink); }
+:root .bp-pk-lead h2 { margin: 0; font-size: var(--fs-body); font-weight: 800; color: var(--c-ink); }
 :root .bp-pk-lead .meta { margin: 4px 0 0; padding: 0; list-style: none; }
-:root .bp-pk-lead .meta > li { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--c-ink); overflow-wrap: anywhere; }
-:root .bp-pk-lead .why { margin-top: 4px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--c-muted); }
+:root .bp-pk-lead .meta > li { font-size: var(--fs-meta); font-weight: 600; line-height: 1.4; color: var(--c-ink); overflow-wrap: anywhere; }
+:root .bp-pk-lead .why { margin-top: 4px; font-size: var(--fs-meta); font-weight: 500; line-height: 1.4; color: var(--c-muted); }
 :root .bp-pk-lead .meta + .why { margin-top: 8px; }
 :root .bp-pk-lead > .action { margin-top: 16px; }
 :root .bp-pk-lead > .action > * { width: 100%; }
@@ -112,14 +112,14 @@
 
 /* "Also waiting": other kinds of waiting as tappable count rows, not a sentence. */
 :root .bp-pk-also { margin-top: 16px; }
-:root .bp-pk-also > .head { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--c-muted); }
+:root .bp-pk-also > .head { margin: 0 0 4px; font-size: var(--fs-meta); font-weight: 700; color: var(--c-muted); }
 :root .bp-pk-also > ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-border); }
 :root .bp-pk-also-row { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 8px; padding: 0 4px; transition: background-color .15s; }
 :root li + li > .bp-pk-also-row { border-top: 1px solid var(--c-border); }
 :root :is(a, button).bp-pk-also-row:is(:hover, :active) { background: var(--c-selected); }
 :root :is(a, button).bp-pk-also-row:focus-visible { outline: 2px solid var(--c-signal); outline-offset: -2px; }
-:root .bp-pk-also-row > .n { flex: none; min-width: 20px; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--c-ink); }
-:root .bp-pk-also-row > .l { min-width: 0; flex: 1; font-size: 15px; font-weight: 500; color: var(--c-ink); overflow-wrap: anywhere; }
+:root .bp-pk-also-row > .n { flex: none; min-width: 20px; font-size: var(--fs-meta); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+:root .bp-pk-also-row > .l { min-width: 0; flex: 1; font-size: var(--fs-meta); font-weight: 500; color: var(--c-ink); overflow-wrap: anywhere; }
 :root .bp-pk-also-row > .chev { flex: none; color: var(--c-muted); }
 
 /* The needs-you dot: the action orange with a soft breathing glow (was hakiqa-connect .hq-led-glow). */
@@ -131,32 +131,32 @@
 @keyframes bp-pk-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 :root .bp-pk-note { width: 100%; border-radius: 16px; background: var(--pk-pos-tint); padding: 16px; }
-:root .bp-pk-note > .title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--c-ink); }
+:root .bp-pk-note > .title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--fs-meta); font-weight: 800; color: var(--c-ink); }
 :root .bp-pk-note .tick { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 999px; background: var(--pk-pos-solid); color: var(--pk-on-hero); }
-:root .bp-pk-note > .why { margin: 4px 0 0; padding-left: 32px; font-size: 15px; color: var(--c-muted); }
+:root .bp-pk-note > .why { margin: 4px 0 0; padding-left: 32px; font-size: var(--fs-meta); color: var(--c-muted); }
 :root .bp-pk-note > .action { margin-top: 10px; }
 :root .bp-pk-note > .action > * { width: 100%; }
 
 :root .bp-pk-danger { border-top: 1px solid var(--c-border); padding-top: 12px; }
-:root .bp-pk-danger > button { margin: 0 -8px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 12px; font-size: 15px; font-weight: 700; color: var(--pk-neg); transition: background-color .15s; }
+:root .bp-pk-danger > button { margin: 0 -8px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border-radius: 12px; font-size: var(--fs-meta); font-weight: 700; color: var(--pk-neg); transition: background-color .15s; }
 :root .bp-pk-danger > button:is(:hover, :active) { background: var(--pk-neg-bg); }
 :root .bp-pk-danger > button:focus-visible { outline: 2px solid var(--pk-neg); }
 
-:root .bp-pk-tile { position: relative; display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 16px; background: var(--pk-hero); color: var(--pk-on-hero); font-size: 15px; font-weight: 800; }
+:root .bp-pk-tile { position: relative; display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 16px; background: var(--pk-hero); color: var(--pk-on-hero); font-size: var(--fs-meta); font-weight: 800; }
 :root .bp-pk-tile > svg { position: absolute; inset: 0; width: 48px; height: 48px; transform: rotate(-90deg); }
 
 :root .bp-pk-group { margin-bottom: 24px; }
 :root .bp-pk-group-head { margin-bottom: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
 :root .bp-pk-group-head[data-tall] { min-height: 44px; align-items: center; }
-:root .bp-pk-group-head > h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--c-ink); }
-:root .bp-pk-group-head > .aside { font-size: 15px; font-weight: 600; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+:root .bp-pk-group-head > h2 { margin: 0; font-size: var(--fs-section); font-weight: 800; color: var(--c-ink); }
+:root .bp-pk-group-head > .aside { font-size: var(--fs-meta); font-weight: 600; color: var(--c-muted); font-variant-numeric: tabular-nums; }
 :root .bp-pk-list { margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: 20px; border: 1px solid var(--c-border); background: var(--c-surface); }
 
 /* ── CodeChip: 28 px to the eye, 44 px to the finger ──────────── */
 /* v1.25.0 listed the chip in the reset above, whose (0,2,1) outranked `:root .bp-pk-code` (0,2,0): consumers got no
    sunken fill, no 13 px and an ink label. The chip now carries its own reset at `:root button.bp-pk-code` (0,2,1),
    above any app button reset short of that weight (`button`, `.app button`, `:root button`). */
-:root button.bp-pk-code { font: inherit; border: 0; text-decoration: none; text-align: left; cursor: pointer; position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 8px; background: var(--c-sunken); color: var(--c-muted); font-size: 13px; transition: background-color .15s ease; }
+:root button.bp-pk-code { font: inherit; border: 0; text-decoration: none; text-align: left; cursor: pointer; position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 8px; background: var(--c-sunken); color: var(--c-muted); font-size: var(--fs-meta); transition: background-color .15s ease; }
 /* The hit area is a padded absolute ::after (8 px over and under the 28 px chip = 44 px), the shape hakiqa-connect's
    phone check (scripts/lib/phoneFacts.mjs) already measures; `data-hit-44` on the button says so for any other checker. */
 :root .bp-pk-code::after { content: ""; position: absolute; inset: -8px -4px; }
@@ -174,11 +174,11 @@
 :root .bp-pk-receipt > .body { min-width: 0; flex: 1; border-top: 1px solid var(--c-border); padding: 14px 16px 14px 0; }
 :root li:first-child > .bp-pk-receipt > .body, :root .bp-pk-receipt:first-child > .body { border-top: 0; }
 :root .bp-pk-receipt .line1 { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-:root .bp-pk-receipt .name { margin: 0; min-width: 0; font-size: 17px; font-weight: 800; line-height: 1.375; color: var(--c-ink); overflow-wrap: anywhere; }
+:root .bp-pk-receipt .name { margin: 0; min-width: 0; font-size: var(--fs-body); font-weight: 800; line-height: 1.375; color: var(--c-ink); overflow-wrap: anywhere; }
 :root .bp-pk-receipt .amt { flex: none; padding-top: 1px; }
 :root .bp-pk-receipt .line2 { margin-top: 2px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-:root .bp-pk-receipt .meta { margin: 0; min-width: 0; font-size: 15px; color: var(--c-muted); }
-:root .bp-pk-receipt .facts { margin: 0; padding: 0; min-width: 0; list-style: none; font-size: 15px; font-weight: 600; color: var(--c-ink); }
+:root .bp-pk-receipt .meta { margin: 0; min-width: 0; font-size: var(--fs-meta); color: var(--c-muted); }
+:root .bp-pk-receipt .facts { margin: 0; padding: 0; min-width: 0; list-style: none; font-size: var(--fs-meta); font-weight: 600; color: var(--c-ink); }
 :root .bp-pk-receipt .line2:has(> .facts) { align-items: flex-start; }
 :root .bp-pk-receipt .code { margin-top: 8px; }
 
@@ -188,9 +188,9 @@
 :root :is(a, button).bp-pk-tap:focus-visible { outline: 2px solid var(--c-signal); outline-offset: -2px; }
 :root li + li > .bp-pk-tap { border-top: 1px solid var(--c-border); }
 :root .bp-pk-tap > .text { min-width: 0; flex: 1; }
-:root .bp-pk-tap .t { display: block; font-size: 17px; font-weight: 800; color: var(--c-ink); overflow-wrap: anywhere; }
-:root .bp-pk-tap .m { display: block; font-size: 15px; font-weight: 600; color: var(--c-ink); overflow-wrap: anywhere; }
-:root .bp-pk-tap .s { display: block; font-size: 15px; color: var(--c-muted); }
+:root .bp-pk-tap .t { display: block; font-size: var(--fs-body); font-weight: 800; color: var(--c-ink); overflow-wrap: anywhere; }
+:root .bp-pk-tap .m { display: block; font-size: var(--fs-meta); font-weight: 600; color: var(--c-ink); overflow-wrap: anywhere; }
+:root .bp-pk-tap .s { display: block; font-size: var(--fs-meta); color: var(--c-muted); }
 :root .bp-pk-tap .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 :root .bp-pk-tap > .fig { flex: none; }
 :root .bp-pk-tap > .chev { flex: none; color: var(--c-muted); }
@@ -218,7 +218,7 @@
 :root .bp-pk-glow { animation: bp-pk-glow 2s ease-out both; }
 @keyframes bp-pk-glow { 0%, 45% { background-color: var(--pk-info-tint); } 100% { background-color: transparent; } }
 
-:root .bp-pk-chip { display: inline-flex; flex: none; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; white-space: nowrap; font-size: 13px; font-weight: 700; background: var(--pk-warn-bg); color: var(--pk-warn); }
+:root .bp-pk-chip { display: inline-flex; flex: none; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; white-space: nowrap; font-size: var(--fs-meta); font-weight: 700; background: var(--pk-warn-bg); color: var(--pk-warn); }
 :root .bp-pk-chip[data-tone="pos"] { background: var(--pk-pos-bg); color: var(--pk-pos); }
 :root .bp-pk-chip[data-tone="plain"] { background: var(--c-sunken); color: var(--c-muted); }
 
@@ -232,36 +232,36 @@
 :root .bp-pk-slip { padding: 20px; }
 :root .bp-pk-slip[data-close] { margin-bottom: 20px; }
 :root .bp-pk-slip > .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-:root .bp-pk-slip > .head > h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--c-ink); }
-:root .bp-pk-slip > .head > .aside { font-size: 15px; font-weight: 600; color: var(--c-muted); }
+:root .bp-pk-slip > .head > h2 { margin: 0; font-size: var(--fs-section); font-weight: 800; color: var(--c-ink); }
+:root .bp-pk-slip > .head > .aside { font-size: var(--fs-meta); font-weight: 600; color: var(--c-muted); }
 :root .bp-pk-slip dl { margin: 0; }
 :root .bp-pk-slip > .lines { margin-top: 8px; }
 :root .bp-pk-slip[data-close] > .lines { margin-top: 12px; }
 :root .bp-pk-slip :is(.lines, .totals) > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px dashed var(--c-border); }
 :root .bp-pk-slip :is(.lines, .totals) > div:first-child, :root .bp-pk-slip .totals > div[data-strong] { border-top: 0; }
-:root .bp-pk-slip[data-close] .lines > div:first-child { border-top: 1px dashed var(--c-border); font-size: 15px; }
-:root .bp-pk-slip[data-close] .lines > div { font-size: 15px; }
+:root .bp-pk-slip[data-close] .lines > div:first-child { border-top: 1px dashed var(--c-border); font-size: var(--fs-meta); }
+:root .bp-pk-slip[data-close] .lines > div { font-size: var(--fs-meta); }
 :root .bp-pk-slip[data-close] .lines dt { color: var(--c-muted); }
 :root .bp-pk-slip[data-close] .lines dd { font-weight: 800; color: var(--c-ink); }
-:root .bp-pk-slip dt { min-width: 0; overflow-wrap: anywhere; font-size: 15px; color: var(--c-ink); }
-:root .bp-pk-slip dt > .sub { display: block; font-size: 13px; color: var(--c-muted); }
+:root .bp-pk-slip dt { min-width: 0; overflow-wrap: anywhere; font-size: var(--fs-meta); color: var(--c-ink); }
+:root .bp-pk-slip dt > .sub { display: block; font-size: var(--fs-meta); color: var(--c-muted); }
 :root .bp-pk-slip dd { margin: 0; flex: none; font-variant-numeric: tabular-nums; }
 :root .bp-pk-slip > .totals { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--c-ink); }
-:root .bp-pk-slip .totals > div[data-strong] > dt { font-size: 17px; font-weight: 800; }
+:root .bp-pk-slip .totals > div[data-strong] > dt { font-size: var(--fs-body); font-weight: 800; }
 :root .bp-pk-slip > .foot { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
 :root .bp-pk-slip > .bp-pk-share { margin-top: 12px; }
 
 :root .bp-pk-empty { display: flex; flex-direction: column; align-items: center; padding: 20px 24px 28px; text-align: center; }
 :root .bp-pk-empty > img { width: 112px; height: 112px; object-fit: contain; }
-:root .bp-pk-empty > h2 { margin: 8px 0 0; font-size: 20px; font-weight: 800; color: var(--c-ink); text-wrap: balance; }
-:root .bp-pk-empty > p { margin: 6px 0 0; max-width: 34ch; font-size: 15px; color: var(--c-muted); }
+:root .bp-pk-empty > h2 { margin: 8px 0 0; font-size: var(--fs-section); font-weight: 800; color: var(--c-ink); text-wrap: balance; }
+:root .bp-pk-empty > p { margin: 6px 0 0; max-width: 34ch; font-size: var(--fs-meta); color: var(--c-muted); }
 :root .bp-pk-empty > .action { margin-top: 16px; }
 
 /* ── Settings that read and save on a phone ────────────────────── */
 :root .bp-pk-setting { min-height: 56px; padding: 12px 16px; border-top: 1px solid var(--c-border); }
 :root .bp-pk-setting:first-child { border-top: 0; }
-:root .bp-pk-setting .t { display: block; font-size: 17px; font-weight: 700; color: var(--c-ink); overflow-wrap: anywhere; }
-:root .bp-pk-setting .s { display: block; margin-top: 2px; font-size: 15px; color: var(--c-muted); overflow-wrap: anywhere; }
+:root .bp-pk-setting .t { display: block; font-size: var(--fs-body); font-weight: 700; color: var(--c-ink); overflow-wrap: anywhere; }
+:root .bp-pk-setting .s { display: block; margin-top: 2px; font-size: var(--fs-meta); color: var(--c-muted); overflow-wrap: anywhere; }
 :root .bp-pk-setting[data-control] { padding: 0; }
 :root .bp-pk-setting[data-time] { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; }
 :root .bp-pk-setting[data-time] > .pick { flex: none; width: 128px; }
@@ -276,14 +276,14 @@
    words and the switch is blue when on, like SettingRow. Existing tokens only; dark uses --set-strong (ink). */
 :root .bp-pk-group[data-settings] { overflow: hidden; border: 1px solid var(--c-border); border-radius: 18px; background: var(--c-surface); }
 :root .bp-pk-group[data-settings] > .bp-pk-group-head { margin: 0; min-height: 56px; padding: 10px var(--set-pad, 18px); border-bottom: 1px solid var(--table-line, var(--c-border)); }
-:root .bp-pk-group[data-settings] > .bp-pk-group-head > h2 { font-size: 17px; line-height: 1.3; letter-spacing: -.01em; color: var(--set-strong, var(--c-navy)); }
+:root .bp-pk-group[data-settings] > .bp-pk-group-head > h2 { font-size: var(--fs-body); line-height: 1.3; letter-spacing: -.01em; color: var(--set-strong, var(--c-navy)); }
 :root .bp-pk-group[data-settings] > :is(.bp-pk-list, .bp-pk-card) { border: 0; border-radius: 0; background: transparent; }
 :root .bp-pk-group[data-settings] > .bp-pk-card[data-flush] { padding: 16px var(--set-pad, 18px); }
 :root .bp-pk-group[data-settings] .bp-pk-setting { min-height: 56px; padding: 14px var(--set-pad, 18px); border-top-color: var(--table-line, var(--c-border)); }
 :root .bp-pk-group[data-settings] .bp-pk-setting[data-control] { padding: 0; }
 :root .bp-pk-group[data-settings] .bp-pk-setting[data-time] { padding: 8px var(--set-pad, 18px); }
-:root .bp-pk-group[data-settings] .bp-pk-setting .t { font-size: 16px; font-weight: 800; }
-:root .bp-pk-group[data-settings] .bp-pk-setting .s { font-size: 15px; font-weight: 500; line-height: 1.4; }
+:root .bp-pk-group[data-settings] .bp-pk-setting .t { font-size: 1rem; font-weight: 800; }
+:root .bp-pk-group[data-settings] .bp-pk-setting .s { font-size: var(--fs-meta); font-weight: 500; line-height: 1.4; }
 :root .bp-pk-switch { flex-wrap: wrap; row-gap: 8px; }
 :root .bp-pk-group[data-settings] .bp-pk-switch { padding: 14px var(--set-pad, 18px); }
 :root .bp-pk-switch > .text { flex: 1 1 320px; }
@@ -294,8 +294,8 @@
 :root .bp-pk-greeting { margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
 :root .bp-pk-greeting > img { flex: none; width: 48px; height: 48px; object-fit: contain; }
 :root .bp-pk-greeting > p { margin: 0; min-width: 0; }
-:root .bp-pk-greeting .t { display: block; font-size: 17px; font-weight: 800; color: var(--c-ink); }
-:root .bp-pk-greeting .s { display: block; font-size: 15px; color: var(--c-muted); }
+:root .bp-pk-greeting .t { display: block; font-size: var(--fs-body); font-weight: 800; color: var(--c-ink); }
+:root .bp-pk-greeting .s { display: block; font-size: var(--fs-meta); color: var(--c-muted); }
 
 /* ── HubCard: the hub / Home app tile ──────────────────────────── */
 :root .bp-pk-hub { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 150px; padding: 20px; border-radius: 20px; border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-ink); text-decoration: none; transition: transform .2s var(--pk-ease), background-color .15s; }
@@ -304,9 +304,9 @@
 :root .bp-pk-hub:focus-visible { outline: 2px solid var(--c-signal); outline-offset: 2px; }
 :root .bp-pk-hub > .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 :root .bp-pk-hub .icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--pk-hero); color: var(--pk-on-hero); }
-:root .bp-pk-hub > .t { font-size: 17px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
-:root .bp-pk-hub > .s { font-size: 15px; line-height: 1.4; color: var(--c-muted); overflow-wrap: anywhere; }
-:root .bp-pk-hub > .fig { font-size: 15px; font-weight: 700; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+:root .bp-pk-hub > .t { font-size: var(--fs-body); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+:root .bp-pk-hub > .s { font-size: var(--fs-meta); line-height: 1.4; color: var(--c-muted); overflow-wrap: anywhere; }
+:root .bp-pk-hub > .fig { font-size: var(--fs-meta); font-weight: 700; color: var(--c-ink); font-variant-numeric: tabular-nums; }
 :root .bp-pk-hub > .foot { margin-top: auto; padding-top: 8px; }
 :root .bp-pk-hub-tile { overflow: hidden; border: 0; background: var(--bp-hub-fill, var(--pk-hero)); color: var(--pk-on-hero); }
 :root .bp-pk-hub-tile:active { background: var(--bp-hub-fill, var(--pk-hero)); }
@@ -319,7 +319,7 @@
 :root .bp-pk-hub-tile .bp-pk-chip[data-tone="warn"] { background: var(--c-action); color: var(--pk-hero); }
 /* v1.36.0 card footer: live figure left, chip right, on a hairline. */
 :root .bp-pk-hub > .foot[data-ft] { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--c-border); }
-:root .bp-pk-hub > .foot[data-ft] > .fig { font-size: 15px; font-weight: 700; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+:root .bp-pk-hub > .foot[data-ft] > .fig { font-size: var(--fs-meta); font-weight: 700; color: var(--c-ink); font-variant-numeric: tabular-nums; }
 :root .bp-pk-hub > .foot[data-ft] > .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
 :root .bp-pk-hub-split:focus-within { outline: 2px solid var(--c-signal); outline-offset: 2px; }
 :root .bp-pk-hub-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
@@ -336,7 +336,7 @@
 :root .bp-pk-cols > .bars { display: flex; align-items: flex-end; gap: 2px; }
 :root .bp-pk-cols > .bars > span { flex: 1 1 0; min-width: 2px; border-radius: 3px 3px 1px 1px; background: var(--pk-on-hero); opacity: .9; }
 :root .bp-pk-cols > .bars > span[data-zero] { height: 3px; opacity: .25; }
-:root .bp-pk-cols > .axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; font-weight: 600; opacity: .8; }
+:root .bp-pk-cols > .axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.8125rem; font-weight: 600; opacity: .8; }
 
 /* PersonCard layout="inline" (v1.36.0): the profile row. */
 @media (min-width: 640px) {

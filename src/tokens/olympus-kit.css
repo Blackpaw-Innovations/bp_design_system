@@ -117,21 +117,21 @@
 }
 
 /* ── Editorial type ── */
-.ol-title { margin: 0; font: 200 40px/1.05 var(--bp-font-ui); letter-spacing: -.03em; color: var(--ol-ink); }
+.ol-title { margin: 0; font: 200 2.5rem/1.05 var(--bp-font-ui); letter-spacing: -.03em; color: var(--ol-ink); }
 .ol-title span, .ol-h1 span { font-weight: 500; }
-.ol-h1 { margin: 0; font: 200 34px/1.12 var(--bp-font-ui); letter-spacing: -.03em; color: var(--ol-ink); }
-.ol-h2 { margin: 0; font: 700 18px/1.25 var(--bp-font-ui); letter-spacing: -.015em; color: var(--ol-ink); }
-.ol-heavy { font: 700 17px/1.3 var(--bp-font-ui); color: var(--ol-ink); }
-.ol-med { font: 500 15px/1.4 var(--bp-font-ui); color: var(--ol-ink); }
-.ol-light { font: 400 13.5px/1.5 var(--bp-font-ui); color: var(--ol-subtle); }
-.ol-kick { font: 700 11.5px var(--bp-font-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--ol-label); }
-.ol-hl { margin: 0; font: 600 19px/1.28 var(--bp-font-ui); letter-spacing: -.015em; color: var(--ol-ink); }
-.ol-hl.ol-hl-s { font-size: 16px; line-height: 1.32; }
-.ol-stand { margin: 0; font: 400 15px/1.6 var(--bp-font-ui); color: var(--ol-body); }
-.ol-byl { font: 400 12.5px var(--bp-font-ui); color: var(--ol-subtle); }
+.ol-h1 { margin: 0; font: 200 2.125rem/1.12 var(--bp-font-ui); letter-spacing: -.03em; color: var(--ol-ink); }
+.ol-h2 { margin: 0; font: 700 1.125rem/1.25 var(--bp-font-ui); letter-spacing: -.015em; color: var(--ol-ink); }
+.ol-heavy { font: 700 var(--fs-body)/1.3 var(--bp-font-ui); color: var(--ol-ink); }
+.ol-med { font: 500 var(--fs-meta)/1.4 var(--bp-font-ui); color: var(--ol-ink); }
+.ol-light { font: 400 var(--fs-meta)/1.5 var(--bp-font-ui); color: var(--ol-subtle); }
+.ol-kick { font: 700 var(--fs-meta) var(--bp-font-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--ol-label); }
+.ol-hl { margin: 0; font: 600 1.1875rem/1.28 var(--bp-font-ui); letter-spacing: -.015em; color: var(--ol-ink); }
+.ol-hl.ol-hl-s { font-size: 1rem; line-height: 1.32; }
+.ol-stand { margin: 0; font: 400 var(--fs-meta)/1.6 var(--bp-font-ui); color: var(--ol-body); }
+.ol-byl { font: 400 var(--fs-meta) var(--bp-font-ui); color: var(--ol-subtle); }
 /* .key and .lbl are JetBrains Mono in the renders; the kit keeps Urbanist (one app font), same size and tracking. */
-.ol-key { font: 500 11px var(--bp-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ol-subtle); }
-.ol-lbl { font: 500 11px var(--bp-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ol-label); }
+.ol-key { font: 500 var(--fs-meta) var(--bp-font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ol-subtle); }
+.ol-lbl { font: 500 var(--fs-meta) var(--bp-font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ol-label); }
 
 /* ── Header with KPI strip ──
    The band is drawn by the header itself and ends 30 px under the KPIs. It bleeds up behind the top bar and left
@@ -153,15 +153,15 @@
 .ol-mast-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .ol-mast-head > .ol-mast-t { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ol-mast .ol-title { color: var(--ol-mast-ink); }
-.ol-mast-sub { font: 400 15px var(--bp-font-ui); color: var(--ol-mast-ink-2); }
+.ol-mast-sub { font: 400 var(--fs-meta) var(--bp-font-ui); color: var(--ol-mast-ink-2); }
 .ol-mast-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .ol-kpis { display: flex; align-items: stretch; flex-wrap: wrap; row-gap: 16px; }
 .ol-kpi { display: flex; flex-direction: column; gap: 4px; padding: 0 30px; border-left: 1px solid var(--ol-mast-line); }
 .ol-kpi:first-child { padding-left: 0; border-left: 0; }
-.ol-kpi > b { font: 200 38px/1 var(--bp-font-ui); letter-spacing: -.035em; color: var(--ol-mast-ink); }
-.ol-kpi > b small { font: 400 16px var(--bp-font-ui); color: var(--ol-mast-dim); margin-left: 2px; letter-spacing: 0; }
-.ol-kpi > span { font: 500 12.5px var(--bp-font-ui); color: var(--ol-mast-ink-2); }
-.ol-kpi > em { font: 600 11.5px var(--bp-font-ui); font-style: normal; color: var(--ol-mast-up); }
+.ol-kpi > b { font: 200 2.375rem/1 var(--bp-font-ui); letter-spacing: -.035em; color: var(--ol-mast-ink); }
+.ol-kpi > b small { font: 400 1rem var(--bp-font-ui); color: var(--ol-mast-dim); margin-left: 2px; letter-spacing: 0; }
+.ol-kpi > span { font: 500 var(--fs-meta) var(--bp-font-ui); color: var(--ol-mast-ink-2); }
+.ol-kpi > em { font: 600 var(--fs-meta) var(--bp-font-ui); font-style: normal; color: var(--ol-mast-up); }
 .ol-kpi > em.ol-down { color: var(--ol-mast-down); }
 
 /* ── Hero: the night stage panel. Night in both modes (the component also sets `dk` on it, so children
@@ -176,12 +176,12 @@
 .ol-hero-lead { display: flex; flex-direction: column; gap: 12px; max-width: 700px; min-width: 0; }
 .ol-hero-lead > .ol-chip { align-self: flex-start; }
 .ol-hero .ol-lbl { color: var(--ol-label-night); }
-.ol-hero-sub { font: 400 13.5px/1.5 var(--bp-font-ui); color: var(--ol-on-night-2); }
+.ol-hero-sub { font: 400 var(--fs-meta)/1.5 var(--bp-font-ui); color: var(--ol-on-night-2); }
 .ol-hero-acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .ol-figs { display: flex; gap: 36px; flex-wrap: wrap; }
 .ol-fig { display: flex; flex-direction: column; gap: 2px; }
-.ol-fig > b { font: 200 44px/1 var(--bp-font-ui); letter-spacing: -.03em; color: var(--ol-white); }
-.ol-fig > span { font: 500 13px var(--bp-font-ui); color: var(--ol-on-night-2); }
+.ol-fig > b { font: 200 2.75rem/1 var(--bp-font-ui); letter-spacing: -.03em; color: var(--ol-white); }
+.ol-fig > span { font: 500 var(--fs-meta) var(--bp-font-ui); color: var(--ol-on-night-2); }
 
 /* ── Card ── */
 .ol-card { background: var(--ol-card); border: 1px solid var(--ol-card-line); border-radius: 24px; padding: 26px 28px;
@@ -199,7 +199,7 @@ button.ol-card, a.ol-card { text-align: left; text-decoration: none; cursor: poi
 .ol-pills { position: relative; display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 999px;
   background: var(--ol-pills-bg); border: 1px solid var(--ol-pills-line); box-shadow: var(--ol-pills-shadow); }
 .ol-pills > .ol-pill { position: relative; z-index: 1; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent;
-  display: flex; align-items: center; font: 600 14px var(--bp-font-ui); color: var(--ol-pills-ink); text-decoration: none; white-space: nowrap; cursor: pointer;
+  display: flex; align-items: center; font: 600 var(--fs-meta) var(--bp-font-ui); color: var(--ol-pills-ink); text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: color var(--ol-dur-standard) var(--ol-ease-standard); }
 .ol-pills > .ol-pill[aria-current], .ol-pills > .ol-pill[aria-selected="true"] { color: var(--ol-on-selected); }
 .ol-pills > .ol-pill-glider { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: var(--ol-selected); pointer-events: none; }
@@ -208,12 +208,12 @@ button.ol-card, a.ol-card { text-align: left; text-decoration: none; cursor: poi
 
 /* ── Filter pills ── */
 .ol-fpills { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-.ol-fpills > .ol-fpill { height: 32px; padding: 0 13px; border-radius: 999px; display: inline-flex; align-items: center; font: 500 13px var(--bp-font-ui);
+.ol-fpills > .ol-fpill { height: 32px; padding: 0 13px; border-radius: 999px; display: inline-flex; align-items: center; font: 500 var(--fs-meta) var(--bp-font-ui);
   text-decoration: none; color: var(--ol-body); border: 1px solid var(--ol-line-strong); background: var(--ol-fpill-bg); cursor: pointer; }
 .ol-fpills > .ol-fpill[aria-pressed="true"], .ol-fpills > .ol-fpill[aria-current] { background: var(--ol-selected); color: var(--ol-on-selected); border-color: var(--ol-selected); }
 
 /* ── Chip ── */
-.ol-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font: 600 12px var(--bp-font-ui);
+.ol-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font: 600 var(--fs-meta) var(--bp-font-ui);
   background: var(--ol-chip-bg); color: var(--ol-chip-ink); white-space: nowrap; }
 .ol-chip.ol-ok   { background: var(--ol-ok-bg);   color: var(--ol-ok-ink); }
 .ol-chip.ol-warn { background: var(--ol-warn-bg); color: var(--ol-warn-ink); }
@@ -255,7 +255,7 @@ button.ol-card, a.ol-card { text-align: left; text-decoration: none; cursor: poi
 /* ── Ring and bar ── */
 .ol-ring { position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; }
 .ol-ring > svg { grid-area: 1 / 1; transform: rotate(-90deg); }
-.ol-ring > .ol-ring-label { grid-area: 1 / 1; font: 600 12px var(--bp-font-ui); color: var(--ol-ink); }
+.ol-ring > .ol-ring-label { grid-area: 1 / 1; font: 600 var(--fs-meta) var(--bp-font-ui); color: var(--ol-ink); }
 .ol-ring circle:last-child { transition: stroke-dasharray var(--ol-dur-show) var(--ol-ease-enter); }
 .ol-bar { display: block; height: 6px; border-radius: 99px; background: var(--ol-bar-track); overflow: hidden; }
 .ol-bar > i { display: block; height: 100%; border-radius: 99px; background: var(--ol-bar-fill); transition: width var(--ol-dur-show) var(--ol-ease-enter); }
@@ -267,9 +267,9 @@ button.ol-card, a.ol-card { text-align: left; text-decoration: none; cursor: poi
 .ol-callout { border-radius: 20px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--ol-callout-line);
   background: var(--ol-callout-bg); font-family: var(--bp-font-ui); }
 .ol-callout > .ol-callout-tx { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.ol-callout .ol-heavy { font-size: 16px; }
+.ol-callout .ol-heavy { font-size: 1rem; }
 .ol-count { flex: 0 0 36px; height: 36px; border-radius: 12px; background: var(--ol-info-bg); color: var(--ol-info-ink);
-  font: 700 17px var(--bp-font-ui); display: flex; align-items: center; justify-content: center; }
+  font: 700 var(--fs-body) var(--bp-font-ui); display: flex; align-items: center; justify-content: center; }
 
 /* ── App tile: 16:10 photo, name; on hover or focus the .atile.hov look with the details ── */
 .ol-atile { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 10; display: block; box-shadow: var(--ol-tile-shadow);
@@ -280,13 +280,13 @@ button.ol-atile { border: 0; padding: 0; width: 100%; cursor: pointer; text-alig
 .ol-atile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ol-atile::after { content: ""; position: absolute; inset: 0; background: var(--ol-tile-shade); transition: opacity var(--ol-dur-quick) var(--ol-ease-standard); }
 .ol-atile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--ol-tile-shade-hover); opacity: 0; transition: opacity var(--ol-dur-quick) var(--ol-ease-standard); }
-.ol-atile-nm { position: absolute; left: 14px; bottom: 11px; z-index: 2; font: 600 15px var(--bp-font-ui); color: var(--ol-white); letter-spacing: -.01em; }
+.ol-atile-nm { position: absolute; left: 14px; bottom: 11px; z-index: 2; font: 600 var(--fs-meta) var(--bp-font-ui); color: var(--ol-white); letter-spacing: -.01em; }
 .ol-atile-badge { position: absolute; top: 10px; right: 10px; z-index: 2; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
-  background: var(--ol-coral); color: var(--ol-white); font: 700 12px var(--bp-font-ui); display: flex; align-items: center; justify-content: center; }
+  background: var(--ol-coral); color: var(--ol-white); font: 700 var(--fs-meta) var(--bp-font-ui); display: flex; align-items: center; justify-content: center; }
 .ol-atile-det { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; gap: 3px; opacity: 0;
   transition: opacity var(--ol-dur-quick) var(--ol-ease-standard); }
-.ol-atile-det > b { font: 600 17px var(--bp-font-ui); color: var(--ol-white); }
-.ol-atile-det > span { font: 400 12.5px/1.4 var(--bp-font-ui); color: var(--ol-tile-detail); }
+.ol-atile-det > b { font: 600 var(--fs-body) var(--bp-font-ui); color: var(--ol-white); }
+.ol-atile-det > span { font: 400 var(--fs-meta)/1.4 var(--bp-font-ui); color: var(--ol-tile-detail); }
 .ol-atile:focus-visible { outline: 2px solid var(--ol-accent); outline-offset: 3px; }
 .ol-atile.ol-hov { transform: scale(1.07); z-index: 2; box-shadow: var(--ol-tile-shadow-hover); }
 .ol-atile.ol-hov::before { opacity: 1; }

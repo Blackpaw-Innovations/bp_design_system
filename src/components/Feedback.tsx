@@ -91,7 +91,7 @@ export interface EmptyStateProps {
 
 export function EmptyState({ state, mascotSrc, title, description, action, secondary, size = 'page', className }: EmptyStateProps) {
   if (!state) {
-    const line = <p className={cn('bp-help', !description && !action && className)} style={{ fontSize: 16, fontWeight: 700, color: 'var(--c-ink)', padding: description || action ? 0 : 20, margin: 0 }}>{title}</p>
+    const line = <p className={cn('bp-help', !description && !action && className)} style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--c-ink)', padding: description || action ? 0 : 20, margin: 0 }}>{title}</p>
     if (!description && !action) return line
     // Older callers pass a description and an action; keep them rather than drop a working button.
     return (
@@ -172,7 +172,7 @@ export function ErrorState({ title, description, onRetry, supportContext, refere
 
 export function InlineError({ children, action }: { children: ReactNode; action?: { label: string; onClick: () => void } }) {
   return (
-    <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--v-crit-tint)', fontSize: 15, color: 'var(--c-ink)' }}>
+    <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--v-crit-tint)', fontSize: '0.9375rem', color: 'var(--c-ink)' }}>
       <AlertCircle size={16} style={{ color: 'var(--v-crit)', flex: 'none' }} aria-hidden="true" />
       <span style={{ flex: 1 }}>{children}</span>
       {action && <button type="button" onClick={action.onClick} style={{ border: 0, background: 'transparent', minHeight: 44, font: '800 15px Urbanist, sans-serif', color: 'var(--c-signal-text)', cursor: 'pointer' }}>{action.label}</button>}
@@ -185,8 +185,8 @@ export function ErrorSummary({ errors }: { errors: { fieldId: string; label: str
   if (errors.length < 2) return null
   return (
     <div role="alert" tabIndex={-1} style={{ borderRadius: 12, background: 'var(--v-crit-tint)', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <strong style={{ fontSize: 16, color: 'var(--c-ink)' }}>{errors.length} things to fix before saving</strong>
-      {errors.map((e) => <a key={e.fieldId} href={`#${e.fieldId}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(e.fieldId)?.focus() }} style={{ fontSize: 15, fontWeight: 700, color: 'var(--c-signal-text)' }}>{e.label}</a>)}
+      <strong style={{ fontSize: '1rem', color: 'var(--c-ink)' }}>{errors.length} things to fix before saving</strong>
+      {errors.map((e) => <a key={e.fieldId} href={`#${e.fieldId}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(e.fieldId)?.focus() }} style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--c-signal-text)' }}>{e.label}</a>)}
     </div>
   )
 }
@@ -227,14 +227,14 @@ export function HakiTip({ mascotSrc, placement = 'inline', title, children, acti
   if (placement === 'announce') return (
     <div className={cn('haki-tip', className)} style={{ background: 'var(--c-navy)', color: '#fff', borderRadius: 18, padding: '16px 8px 16px 16px', display: 'flex', gap: 14, alignItems: 'center' }}>
       <img src={mascotSrc} alt="" width={72} height={72} />
-      <div style={{ flex: 1 }}>{title && <p style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>{title}</p>}<div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{children}</div></div>
+      <div style={{ flex: 1 }}>{title && <p style={{ margin: 0, fontSize: '0.9375rem', fontWeight: 700 }}>{title}</p>}<div style={{ fontSize: '1.0625rem', fontWeight: 800, lineHeight: 1.4 }}>{children}</div></div>
       {action && <button type="button" onClick={action.onClick} style={{ minHeight: 44, padding: '0 16px', borderRadius: 999, border: 0, background: '#fff', color: 'var(--c-navy)', font: '800 15px Urbanist, sans-serif', cursor: 'pointer' }}>{action.label}</button>}
       <button type="button" className="bp-icon-btn" aria-label="Dismiss" onClick={onDismiss} style={{ color: '#fff' }}><X size={18} /></button>
     </div>
   )
   if (placement === 'peek') return (
     <div className={className} style={{ display: 'flex', alignItems: 'flex-end' }}>
-      <div style={{ background: 'var(--c-selected)', borderRadius: '16px 16px 16px 4px', padding: '12px 8px 12px 14px', display: 'flex', alignItems: 'center', gap: 6, maxWidth: 420, marginBottom: 40, fontSize: 15, fontWeight: 700, lineHeight: 1.4, color: 'var(--c-ink)' }}>
+      <div style={{ background: 'var(--c-selected)', borderRadius: '16px 16px 16px 4px', padding: '12px 8px 12px 14px', display: 'flex', alignItems: 'center', gap: 6, maxWidth: 420, marginBottom: 40, fontSize: '0.9375rem', fontWeight: 700, lineHeight: 1.4, color: 'var(--c-ink)' }}>
         <span>{children}</span><Button variant="tertiary" onClick={onDismiss}>Got it</Button>
       </div>
       <img src={mascotSrc} alt="" width={96} height={96} style={{ marginBottom: -22, marginLeft: -6 }} />
@@ -244,8 +244,8 @@ export function HakiTip({ mascotSrc, placement = 'inline', title, children, acti
     <div className={cn('haki-tip', className)} style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: 18, padding: '16px 8px 16px 16px', display: 'flex', gap: 14, alignItems: 'flex-start' }}>
       <img src={mascotSrc} alt="" width={64} height={64} />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
-        {title && <p style={{ margin: 0, fontSize: 17, fontWeight: 800, color: 'var(--c-ink)' }}>{title}</p>}
-        <div className="bp-help" style={{ fontSize: 15 }}>{children}</div>
+        {title && <p style={{ margin: 0, fontSize: '1.0625rem', fontWeight: 800, color: 'var(--c-ink)' }}>{title}</p>}
+        <div className="bp-help" style={{ fontSize: '0.9375rem' }}>{children}</div>
         {/* Real quiet buttons, not text: a dismiss that looks like a link reads as no button at all (Marvin, 30 Oct). */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>{action && <Button variant="quiet" onClick={action.onClick}>{action.label}</Button>}<Button variant="quiet" onClick={onDismiss}>Got it</Button></div>
       </div>

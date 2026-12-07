@@ -70,7 +70,7 @@ function Trigger({ open, onClick, label, text, more, empty, disabled, invalid, i
     >
       {/* Two lines at most (MultiSelect's names); a single value still ends in an ellipsis. */}
       <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflowWrap: 'anywhere', lineHeight: 1.3, color: empty ? 'var(--c-muted)' : undefined }}>{text}</span>
-      {more && <span style={{ flex: 'none', fontSize: 15, fontWeight: 700, color: 'var(--c-muted)' }}>{more}</span>}
+      {more && <span style={{ flex: 'none', fontSize: '0.9375rem', fontWeight: 700, color: 'var(--c-muted)' }}>{more}</span>}
       <ChevronDown size={18} aria-hidden="true" style={{ color: 'var(--c-muted)', transform: open ? 'rotate(180deg)' : undefined }} />
     </button>
   )

@@ -84,21 +84,21 @@ export function SignaturePad({ signer, recordLabel, subject, total, confirms, st
   return (
     <section style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: 18, overflow: 'hidden' }} aria-label={`Signature for ${recordLabel}`}>
       <div className="bp-sign-summary">
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{recordLabel}</span><span style={{ fontSize: 22, fontWeight: 900 }}>{subject}</span></div>
-        {total && <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}><span style={{ fontSize: 15, fontWeight: 700 }}>Total</span><span style={{ fontSize: 26, fontWeight: 900, fontVariantNumeric: 'tabular-nums' }}>{total}</span></div>}
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}><span style={{ fontSize: '0.9375rem', fontWeight: 700 }}>{recordLabel}</span><span style={{ fontSize: '1.375rem', fontWeight: 900 }}>{subject}</span></div>
+        {total && <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}><span style={{ fontSize: '0.9375rem', fontWeight: 700 }}>Total</span><span style={{ fontSize: '1.625rem', fontWeight: 900, fontVariantNumeric: 'tabular-nums' }}>{total}</span></div>}
       </div>
       <ul style={{ listStyle: 'none', margin: 0, padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 6, borderBottom: '1px solid var(--c-border)' }}>
-        {confirms.map((c) => <li key={c} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 16 }}><Check size={18} style={{ color: 'var(--v-pos)' }} aria-hidden="true" />{c}</li>)}
+        {confirms.map((c) => <li key={c} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: '1rem' }}><Check size={18} style={{ color: 'var(--v-pos)' }} aria-hidden="true" />{c}</li>)}
       </ul>
       <div style={{ padding: '16px 22px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {value ? (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 18, alignItems: 'center' }}>
             <div style={{ height: 150, borderRadius: 16, background: '#fff', boxShadow: 'inset 0 0 0 1.5px var(--c-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              {value.image ? <img src={value.image} alt={`Signature of ${value.signer}`} style={{ maxWidth: '100%', maxHeight: '100%' }} /> : <span style={{ fontFamily: 'Caveat, cursive', fontSize: 52, color: '#032053' }}>{value.typedName}</span>}
+              {value.image ? <img src={value.image} alt={`Signature of ${value.signer}`} style={{ maxWidth: '100%', maxHeight: '100%' }} /> : <span style={{ fontFamily: 'Caveat, cursive', fontSize: '3.25rem', color: '#032053' }}>{value.typedName}</span>}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span className="chip pos" style={{ width: 'max-content' }}><span className="cdot" />Signed</span>
-              <div style={{ fontSize: 15, lineHeight: 1.5 }}><b>{value.signer}</b><br />{formatDateTime(value.signedAt)}<br />{value.method === 'typed' ? 'Typed name' : 'Drawn'} · {value.device}</div>
+              <div style={{ fontSize: '0.9375rem', lineHeight: 1.5 }}><b>{value.signer}</b><br />{formatDateTime(value.signedAt)}<br />{value.method === 'typed' ? 'Typed name' : 'Drawn'} · {value.device}</div>
               {receiptNote && <div className="bp-help">{receiptNote}</div>}
               {onSignAgain && <Button variant="quiet" onClick={onSignAgain}>Sign again</Button>}
             </div>
@@ -106,7 +106,7 @@ export function SignaturePad({ signer, recordLabel, subject, total, confirms, st
         ) : (
           <>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-              <span style={{ flex: '1 1 12em', fontSize: 17, fontWeight: 800 }}>{signer}, please sign</span>
+              <span style={{ flex: '1 1 12em', fontSize: '1.0625rem', fontWeight: 800 }}>{signer}, please sign</span>
               <Segmented label="How to sign" value={mode} onChange={setMode} options={[{ value: 'drawn', label: 'Draw' }, { value: 'typed', label: 'Type instead' }]} />
             </div>
             {mode === 'drawn' ? (
@@ -119,7 +119,7 @@ export function SignaturePad({ signer, recordLabel, subject, total, confirms, st
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div className="bp-control" style={{ minHeight: 48 }}><input aria-label="Full name" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Type your full name" /></div>
-                <div style={{ height: 140, borderRadius: 16, background: '#fff', boxShadow: 'inset 0 0 0 1.5px var(--c-border)', display: 'flex', alignItems: 'center', padding: '0 28px', fontFamily: 'Caveat, cursive', fontSize: 56, color: '#032053' }}>{typed}</div>
+                <div style={{ height: 140, borderRadius: 16, background: '#fff', boxShadow: 'inset 0 0 0 1.5px var(--c-border)', display: 'flex', alignItems: 'center', padding: '0 28px', fontFamily: 'Caveat, cursive', fontSize: '3.5rem', color: '#032053' }}>{typed}</div>
               </div>
             )}
             <p className="bp-help" style={{ margin: 0 }}>{statement}</p>

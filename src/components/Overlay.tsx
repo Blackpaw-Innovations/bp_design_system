@@ -215,7 +215,7 @@ export function FormDialog({ open, title, context, size = 'md', submitLabel, onS
         {/* v1.44: on a phone the dialog is the bottom sheet, with the same grip (CSS shows it only there). */}
         <div className="bp-sheet-grip bp-dialog-grip" aria-hidden="true" />
         <div className="bp-dialog-head"><h2 id={id} style={{ flex: 1, margin: 0, font: 'inherit' }}>{title}</h2><button type="button" className="bp-icon-btn" aria-label="Close" onClick={tryClose}><X size={20} /></button></div>
-        <div className="bp-dialog-body">{context && <p className="bp-help" style={{ margin: 0, fontSize: 15 }}>{context}</p>}{children}</div>
+        <div className="bp-dialog-body">{context && <p className="bp-help" style={{ margin: 0, fontSize: '0.9375rem' }}>{context}</p>}{children}</div>
         <div className="bp-dialog-foot">
           {asking ? (
             <>

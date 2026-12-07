@@ -285,7 +285,7 @@ export function RadioGroup<V extends string>({ legend, value, onChange, options,
         const n = (current + d + options.length) % options.length
         onChange(options[n].value); refs.current[n]?.focus()
       }}>
-      <legend className={cards || sw ? 'sr-only' : 'bp-legend'} style={cards || sw ? undefined : { fontSize: 16, fontWeight: 800, paddingBottom: 4 }}>{legend}</legend>
+      <legend className={cards || sw ? 'sr-only' : 'bp-legend'} style={cards || sw ? undefined : { fontSize: '1rem', fontWeight: 800, paddingBottom: 4 }}>{legend}</legend>
       {options.map((o, i) => (
         <button key={o.value} ref={(el) => { refs.current[i] = el }} type="button" role="radio" aria-checked={value === o.value}
           tabIndex={i === current ? 0 : -1} className={cards ? 'bp-card-choice' : sw ? undefined : 'bp-choice'} data-help={o.help ? '' : undefined}
@@ -304,7 +304,7 @@ export function RadioGroup<V extends string>({ legend, value, onChange, options,
 export function Switch({ checked, onChange, label, help, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; help?: string; disabled?: boolean }) {
   return (
     <button type="button" role="switch" aria-checked={checked} disabled={disabled} className="bp-switch-row" onClick={() => onChange(!checked)}>
-      <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: 16, fontWeight: 700 }}>{label}</span>{help && <span className="bp-help">{help}</span>}</span>
+      <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}><span style={{ fontSize: '1rem', fontWeight: 700 }}>{label}</span>{help && <span className="bp-help">{help}</span>}</span>
       <span className="bp-switch" aria-hidden="true" />
     </button>
   )

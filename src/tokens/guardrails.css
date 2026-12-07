@@ -32,8 +32,9 @@
   --z-toast: 70;
   --z-tooltip: 80;
 
-  --g-fs-min: 13px;
-  --g-fs-label: 15px;
+  --g-fs-min: 0.9375rem;   /* 15 px: the floor for anything a person reads (row 22, 7 Dec 2026) */
+  --g-fs-label: 0.9375rem;
+  --g-fs-dense: 0.8125rem; /* 13 px: dense tables, chart axes, badge glyphs only */
 
   --g-ink: var(--v-ink, #071b3c);
   --g-muted: var(--v-muted, #5d6675);
@@ -101,9 +102,27 @@ html:root[data-theme="dark"] {
 }
 :root .uppercase:not([data-caps], [data-print-document] *) { font-size: max(var(--g-fs-label), 1em); }
 
-:root :is(.text-xs, [class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[9.5px]"], [class*="text-[10px]"], [class*="text-[10.5px]"], [class*="text-[11px]"], [class*="text-[11.5px]"], [class*="text-[12px]"], [class*="text-[12.5px]"]):not([data-print-document] *) {
+:root :is(.text-xs, [class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[9.5px]"], [class*="text-[10px]"], [class*="text-[10.5px]"], [class*="text-[11px]"], [class*="text-[11.5px]"], [class*="text-[12px]"], [class*="text-[12.5px]"], [class*="text-[13px]"], [class*="text-[13.5px]"], [class*="text-[14px]"], [class*="text-[14.5px]"]):not([data-print-document] *) {
   font-size: var(--g-fs-min);
   line-height: 1.4;
+}
+/* Dense data keeps its size (tables, chart axes, [data-dense]); in rem, so the Text size setting still reaches it. */
+:root :is(table, svg, [data-dense]) :is(.text-xs, [class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[9.5px]"], [class*="text-[10px]"], [class*="text-[10.5px]"], [class*="text-[11px]"], [class*="text-[11.5px]"], [class*="text-[12px]"], [class*="text-[12.5px]"], [class*="text-[13px]"], [class*="text-[13.5px]"], [class*="text-[14px]"], [class*="text-[14.5px]"]):not([data-print-document] *) {
+  font-size: var(--g-fs-dense);
+}
+
+/* ── 3b · Text size (row 22, 7 Dec 2026) ─────────────────────
+   Every size in the system is rem, so one root size scales it all. Percent, not px, so the browser's own text-size
+   setting (Android, desktop) multiplies through. <html data-text-size> is set before first paint by applyTextSize()
+   (src/lib/textSize.ts): the person's choice saved on this device, else the step nearest the phone's own text size. */
+html:root { font-size: 100%; }
+html:root[data-text-size="large"] { font-size: 115%; }
+html:root[data-text-size="larger"] { font-size: 130%; }
+
+/* Help and sub text read in full ink: grey help text was the hardest thing on the screen to read. */
+:root :is(.bp-help, .bp-record-row .sub, .p-row .sub, .bp-setting-label > span, .bp-choice-sub, .bp-menu-hint, .bp-why,
+          .bp-page-header .bp-title-context, .bp-confirm p, .bp-stat .note, .bp-pk-slip dt > .sub):not([data-print-document] *) {
+  color: var(--g-ink);
 }
 :root :is(.t-caption, .t-body-sm, .c-kpi .kpi-insight, .p-row .sub, .slide-over .dh .sub, .bdg-ring-num small, .bdg-medal-label, .toast .toast-detail, .haki-tip .ht-title, .haki-tip .ht-body,
           .gp-day .dsplit, .gp-pr-row .delta, .gp-bubble-time, .gt-barlabels, .rail-label):not([data-print-document] *) {
@@ -168,10 +187,10 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 :root .bp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; padding: 0 20px; border-radius: 12px; border: 1.5px solid transparent;
-  font: 700 16px/1 var(--g-font); letter-spacing: 0; text-transform: none; text-decoration: none;
+  font: 700 1rem/1 var(--g-font); letter-spacing: 0; text-transform: none; text-decoration: none;
   white-space: nowrap; cursor: pointer; transition: background .15s, color .15s, transform .1s;
 }
-:root .bp-btn[data-size="lg"] { min-height: 52px; padding: 0 24px; font-size: 17px; font-weight: 800; }
+:root .bp-btn[data-size="lg"] { min-height: 52px; padding: 0 24px; font-size: var(--fs-body); font-weight: 800; }
 :root .bp-btn[data-full] { width: 100%; }
 :root .bp-btn:active:not(:disabled) { transform: scale(.98); }
 :root .bp-btn:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
@@ -207,16 +226,16 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 }
 
 /* ── 7 · Guarded components (src/components/Guarded.tsx) ───── */
-:root .bp-page-header .bp-title { margin: 0; font-family: var(--g-font); font-weight: 900; font-size: clamp(28px, 3vw, 34px); line-height: 1.1; letter-spacing: -.01em; color: var(--g-ink); text-wrap: balance; max-width: 26ch; }
-:root .bp-page-header .bp-title-context { margin: 6px 0 0; font-size: 16px; color: var(--g-muted); max-width: 64ch; }
+:root .bp-page-header .bp-title { margin: 0; font-family: var(--g-font); font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.125rem); line-height: 1.1; letter-spacing: -.01em; color: var(--g-ink); text-wrap: balance; max-width: 26ch; }
+:root .bp-page-header .bp-title-context { margin: 6px 0 0; font-size: 1rem; color: var(--g-muted); max-width: 64ch; }
 :root .bp-page-header .bp-title-crumbs { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--g-fs-label); font-weight: 600; color: var(--g-muted); text-transform: none; letter-spacing: 0; }
 :root .bp-page-header .bp-title-crumbs a { color: inherit; }
 :root .bp-entity { font-size: var(--g-fs-label); font-weight: 600; color: var(--g-muted); white-space: nowrap; }
 
 :root .bp-decision { background: var(--g-identity); color: #fff; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
 :root .bp-decision .eyebrow { margin: 0; font-size: var(--g-fs-label); font-weight: 700; }
-:root .bp-decision h2 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
-:root .bp-decision p { margin: 0; font-size: 16px; line-height: 1.45; }
+:root .bp-decision h2 { margin: 0; font-size: 1.375rem; font-weight: 800; line-height: 1.2; }
+:root .bp-decision p { margin: 0; font-size: 1rem; line-height: 1.45; }
 :root .bp-decision .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 [data-theme="dark"] .bp-decision { box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 
@@ -225,7 +244,7 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 :root .bp-stats[data-surface="plain"] { background: var(--g-surface); border: 1px solid var(--g-line); border-radius: 18px; padding: 22px 24px; }
 :root .bp-stat { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 :root .bp-stat .label { margin: 0; font-size: var(--g-fs-label); font-weight: 600; color: var(--g-muted); }
-:root .bp-stat .value { margin: 0; font-size: clamp(28px, 2.6vw, 40px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: var(--g-ink); }
+:root .bp-stat .value { margin: 0; font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: var(--g-ink); }
 :root .bp-stat .note { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--g-fs-label); color: var(--g-muted); }
 :root .bp-stat .note i { width: 9px; height: 9px; border-radius: 999px; flex: none; }
 :root .bp-stat .note i[data-tone="attention"] { background: var(--g-action); }
@@ -238,7 +257,7 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 :root .bp-table-wrap { overflow-x: auto; max-width: 100%; min-width: 0; border: 1px solid var(--g-line); border-radius: 18px; background: var(--g-surface); }
 :root .bp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--g-font); }
 :root .bp-table th { position: sticky; top: 0; z-index: var(--z-raised); background: var(--g-sunken); color: var(--g-ink); font-size: var(--g-fs-label); font-weight: 700; text-align: left; padding: 12px 16px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
-:root .bp-table td { padding: 14px 16px; border-top: 1px solid var(--g-line); font-size: 15px; color: var(--g-ink); vertical-align: top; }
+:root .bp-table td { padding: 14px 16px; border-top: 1px solid var(--g-line); font-size: var(--fs-meta); color: var(--g-ink); vertical-align: top; }
 :root .bp-table td .sub { display: block; margin-top: 2px; color: var(--g-muted); }
 :root .bp-table :is(th, td):is([data-kind="money"], [data-kind="number"]) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 :root .bp-table td:is([data-kind="id"], [data-kind="date"]) { white-space: nowrap; }
@@ -254,8 +273,8 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 
 :root .bp-confirm-layer { position: fixed; inset: 0; z-index: var(--z-panel); display: grid; place-items: center; padding: 16px; background: hsl(218 93% 17% / .35); }
 :root .bp-confirm { width: min(440px, 100%); background: var(--g-surface); color: var(--g-ink); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-lg, 0 30px 60px -20px rgba(0,0,0,.35)); }
-:root .bp-confirm h2 { margin: 0; font: 800 20px/1.25 var(--g-font); }
-:root .bp-confirm p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--g-muted); }
+:root .bp-confirm h2 { margin: 0; font: 800 var(--fs-section)/1.25 var(--g-font); }
+:root .bp-confirm p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--g-muted); }
 :root .bp-confirm .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 [data-theme="dark"] .bp-confirm { box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 
@@ -266,7 +285,7 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 :root .bp-snap-head { display: flex; align-items: flex-end; gap: 16px; }
 :root .bp-snap-head > div { flex: 1; }
 :root .bp-snap-head .eyebrow { font-size: var(--g-fs-label); font-weight: 700; }
-:root .bp-snap-head h2 { font-size: 28px; font-weight: 900; line-height: 1.1; margin-top: 4px; }
+:root .bp-snap-head h2 { font-size: var(--fs-title); font-weight: 900; line-height: 1.1; margin-top: 4px; }
 :root .bp-snap-head .range { font-size: var(--g-fs-label); font-weight: 700; white-space: nowrap; }
 :root .bp-snap-head .arrows { display: flex; gap: 10px; }
 :root .bp-snap-arrow { width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1.5px solid #fff; background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
@@ -278,8 +297,8 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 :root .bp-snap-card[data-page-start] { scroll-snap-align: start; box-shadow: none; padding-left: 0; }
 :root .bp-snap-card-link { display: contents; color: inherit; text-decoration: none; }
 :root .bp-snap-card .label { font-size: var(--g-fs-label); font-weight: 600; line-height: 1.3; }
-:root .bp-snap-card .value { display: flex; align-items: baseline; gap: 6px; font-size: 42px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-:root .bp-snap-card .value small { font-size: 17px; font-weight: 700; }
+:root .bp-snap-card .value { display: flex; align-items: baseline; gap: 6px; font-size: 2.625rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+:root .bp-snap-card .value small { font-size: var(--fs-body); font-weight: 700; }
 :root .bp-snap-card .note { display: flex; gap: 8px; align-items: flex-start; font-size: var(--g-fs-label); line-height: 1.35; }
 :root .bp-snap-card .chart { margin-top: auto; padding-top: 8px; }
 /* Every page shares the tallest page's height (one grid row); pin the foot so short pages read as stat tiles, not gaps. */
@@ -319,11 +338,11 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
   :root .bp-snap-head, :root .bp-snap-foot { padding-right: 18px; }
   :root .bp-snap-track { grid-auto-columns: 296px; gap: 12px; min-height: 0; scroll-padding-left: 0; padding-right: 18px; }
   :root .bp-snap-card, :root .bp-snap-card[data-page-start] { scroll-snap-align: start; box-shadow: none; background: var(--identity-3, #0a3170); border-radius: 16px; padding: 18px; min-height: 262px; gap: 10px; }
-  :root .bp-snap-card .value { font-size: 44px; }
+  :root .bp-snap-card .value { font-size: 2.75rem; }
   :root .bp-snap-card .chart { margin-top: auto; padding-top: 6px; }
   :root .bp-snap-foot .dots { margin: 0 auto; }
   :root .bp-snap-primary[data-full] { padding-right: 18px; }
-  :root .bp-snap-primary[data-full] .bp-btn { width: 100%; min-height: 52px; font-size: 17px; }
+  :root .bp-snap-primary[data-full] .bp-btn { width: 100%; min-height: 52px; font-size: var(--fs-body); }
 }
 @media (prefers-reduced-motion: reduce) {
   :root .bp-snap-track { scroll-behavior: auto; }
@@ -334,7 +353,7 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
 :root .bp-quick-row { display: flex; flex-wrap: wrap; gap: 12px; }
 :root .bp-quick { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 12px;
   border: 1.5px solid var(--g-line); background: var(--g-surface); color: var(--g-ink);
-  font: 700 16px/1 var(--g-font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  font: 700 1rem/1 var(--g-font); text-decoration: none; white-space: nowrap; cursor: pointer; }
 :root .bp-quick:hover { border-color: var(--g-signal); color: var(--g-signal-text); }
 :root .bp-quick:active { transform: scale(.98); }
 :root .bp-quick:focus-visible { outline: 2px solid var(--g-focus); outline-offset: 2px; }
@@ -356,7 +375,7 @@ html :is(.rail-icon.active, [aria-current="page"]):is(.bp-attn, .hq-led-glow)::a
   /* D1: no text field under 16 px on a phone. Below 16 px iOS Safari zooms the page when the field gets focus.
      Ticks, radios, ranges, colour and file pickers are not text. Desktop and tablet keep their density. */
   html:root :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="image"]), select, textarea) {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 @media (max-width: 399px) {

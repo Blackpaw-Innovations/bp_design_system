@@ -144,14 +144,14 @@ export function CommandPalette({ open, onClose, items, placeholder = 'Search or 
               background: 'none',
               border: 'none',
               outline: 'none',
-              fontSize: 15,
+              fontSize: '0.9375rem',
               color: 'hsl(var(--foreground))',
               fontFamily: 'inherit',
             }}
           />
           <kbd style={{
             flexShrink: 0,
-            fontSize: 13,
+            fontSize: '0.9375rem',
             fontWeight: 600,
             padding: '2px 6px',
             borderRadius: 4,
@@ -164,7 +164,7 @@ export function CommandPalette({ open, onClose, items, placeholder = 'Search or 
         {/* Results */}
         <div ref={listRef} style={{ maxHeight: 360, overflowY: 'auto', padding: '6px 0' }} className="scrollbar-none">
           {flat.length === 0 && (
-            <div style={{ padding: '24px 16px', textAlign: 'center', fontSize: 13, color: 'hsl(var(--muted-foreground))' }}>
+            <div style={{ padding: '24px 16px', textAlign: 'center', fontSize: '0.9375rem', color: 'hsl(var(--muted-foreground))' }}>
               No results for "{query}"
             </div>
           )}
@@ -172,7 +172,7 @@ export function CommandPalette({ open, onClose, items, placeholder = 'Search or 
           {Object.entries(groups).map(([group, groupItems]) => (
             <div key={group}>
               <p style={{
-                fontSize: 13,
+                fontSize: '0.9375rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.1em',
@@ -210,17 +210,17 @@ export function CommandPalette({ open, onClose, items, placeholder = 'Search or 
                       </span>
                     )}
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ margin: 0, fontSize: 13, fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: isActive ? 'hsl(var(--hk-cyan))' : 'hsl(var(--foreground))' }}>
+                      <p style={{ margin: 0, fontSize: '0.9375rem', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: isActive ? 'hsl(var(--hk-cyan))' : 'hsl(var(--foreground))' }}>
                         {item.label}
                       </p>
                       {item.description && (
-                        <p style={{ margin: 0, fontSize: 13, opacity: 0.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <p style={{ margin: 0, fontSize: '0.9375rem', opacity: 0.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {item.description}
                         </p>
                       )}
                     </div>
                     {isActive && (
-                      <kbd style={{ flexShrink: 0, fontSize: 13, padding: '2px 6px', borderRadius: 4, background: 'hsl(var(--muted))', color: 'hsl(var(--muted-foreground))', border: '1px solid hsl(var(--border))' }}>
+                      <kbd style={{ flexShrink: 0, fontSize: '0.9375rem', padding: '2px 6px', borderRadius: 4, background: 'hsl(var(--muted))', color: 'hsl(var(--muted-foreground))', border: '1px solid hsl(var(--border))' }}>
                         ↵
                       </kbd>
                     )}

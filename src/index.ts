@@ -54,7 +54,7 @@ export { TableFoot, BulkBar, SortHeader, SelectCell, ColumnFilter, QuickViews, F
 export type { BulkAction, SortDir, ColumnFilterOption, QuickView, ActiveFilter, FilterButton, Step, StepState, AvatarSize, LedgerProps, LedgerColumn, LedgerView, LedgerPhoneRow } from './components/Data'
 export { Board, MoveToSheet, LaneBoard, laneFor } from './components/Board'
 export type { BoardProps, BoardStage, BoardCard, Lane, LaneCard, LaneTone } from './components/Board'
-export { SettingsCard, SettingsGroup, SettingRow, StatePill, NumberedPills, SaveBar, useSettingsDraft } from './components/Settings'
+export { SettingsCard, SettingsGroup, SettingRow, StatePill, NumberedPills, SaveBar, useSettingsDraft, TextSizeRow } from './components/Settings'
 export type { StateTone, SettingToggle } from './components/Settings'
 export { ResourceDay, Agenda, MonthCell } from './components/Calendar'
 export type { Booking, BookingTone, Resource, ResourceDayProps } from './components/Calendar'
@@ -90,6 +90,8 @@ export { installErrorReporting, reportError, createReportLimiter, scrub as scrub
 export type { ErrorReportingOptions, ErrorReport } from './lib/errorReporting'
 export { BLACKPAW_SUPPORT_PHONE, buildWhatsAppUrl, whatsAppLink } from './lib/whatsapp'
 export { formatMoney, moneyParts, formatDate, formatDateTime, formatPeriod, normaliseCurrency, isDateOnly } from './lib/format'
+export { applyTextSize, setTextSize, getTextSize, getSavedTextSize, textSizeFromPhone, TEXT_SIZES, TEXT_SIZE_KEY, TEXT_SIZE_BOOT_SCRIPT } from './lib/textSize'
+export type { TextSize } from './lib/textSize'
 export type { MoneyOptions, MoneyParts } from './lib/format'
 // Print/PDF documents (v1.29.0): one house layout for Receipt, Invoice, Quote, Delivery Note, Statement, GRN
 export { printDocument, renderDocument, renderZReport, receiptItems, leader, barcodeSvg, documentStamp, fitRollPaper, buildDocumentHtml, documentTable, escapeDoc, darkenHex, readableAccent } from './lib/printDocument'
