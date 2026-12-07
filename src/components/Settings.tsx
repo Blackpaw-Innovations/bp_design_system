@@ -132,13 +132,16 @@ export function useSettingsDraft<T extends Record<string, unknown>>(saved: T) {
 /**
  * Text size (row 22, 7 Dec 2026): one row for every app's Settings and My account. Standard / Large / Larger,
  * saved on this device and applied at once (no Save). Put TEXT_SIZE_BOOT_SCRIPT in index.html so it holds from first paint.
+ * TextSizeControl is the switch alone (a RecordRow action); TextSizeRow wraps it in a SettingRow.
  */
-export function TextSizeRow({ label = 'Text size', hint = 'Makes all the writing in the app bigger on this device. Starts at your phone’s own text size.' }: { label?: string; hint?: string }) {
+export function TextSizeControl({ label = 'Text size' }: { label?: string }) {
   const [size, setSize] = useState<TextSize>(() => getTextSize())
   return (
-    <SettingRow label={label} hint={hint}>
-      <Segmented label={label} value={size} onChange={(v) => { setTextSize(v); setSize(v) }} hideIconsOnPhone={false}
-        options={[{ value: 'standard', label: 'Standard' }, { value: 'large', label: 'Large' }, { value: 'larger', label: 'Larger' }]} />
-    </SettingRow>
+    <Segmented label={label} value={size} onChange={(v) => { setTextSize(v); setSize(v) }} hideIconsOnPhone={false}
+      options={[{ value: 'standard', label: 'Standard' }, { value: 'large', label: 'Large' }, { value: 'larger', label: 'Larger' }]} />
   )
+}
+
+export function TextSizeRow({ label = 'Text size', hint = 'Makes all the writing in the app bigger on this device. Starts at your phone’s own text size.' }: { label?: string; hint?: string }) {
+  return <SettingRow label={label} hint={hint}><TextSizeControl label={label} /></SettingRow>
 }

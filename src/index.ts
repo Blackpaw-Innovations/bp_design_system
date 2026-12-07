@@ -54,7 +54,7 @@ export { TableFoot, BulkBar, SortHeader, SelectCell, ColumnFilter, QuickViews, F
 export type { BulkAction, SortDir, ColumnFilterOption, QuickView, ActiveFilter, FilterButton, Step, StepState, AvatarSize, LedgerProps, LedgerColumn, LedgerView, LedgerPhoneRow } from './components/Data'
 export { Board, MoveToSheet, LaneBoard, laneFor } from './components/Board'
 export type { BoardProps, BoardStage, BoardCard, Lane, LaneCard, LaneTone } from './components/Board'
-export { SettingsCard, SettingsGroup, SettingRow, StatePill, NumberedPills, SaveBar, useSettingsDraft, TextSizeRow } from './components/Settings'
+export { SettingsCard, SettingsGroup, SettingRow, StatePill, NumberedPills, SaveBar, useSettingsDraft, TextSizeRow, TextSizeControl } from './components/Settings'
 export type { StateTone, SettingToggle } from './components/Settings'
 export { ResourceDay, Agenda, MonthCell } from './components/Calendar'
 export type { Booking, BookingTone, Resource, ResourceDayProps } from './components/Calendar'
