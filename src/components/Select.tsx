@@ -66,7 +66,7 @@ function Trigger({ open, onClick, label, text, more, empty, disabled, invalid, i
       ref={btnRef} id={id} type="button" disabled={disabled} onClick={onClick}
       aria-haspopup="listbox" aria-expanded={open} aria-label={id ? undefined : label} aria-describedby={describedBy} aria-invalid={invalid || undefined}
       className={`bp-control ${className ?? ''}`} data-invalid={invalid || undefined} data-disabled={disabled || undefined}
-      style={{ width: '100%', minWidth: 0, contain: 'inline-size', alignItems: 'center', gap: 10, padding: '6px 14px', cursor: 'pointer', textAlign: 'left', font: '600 16px Urbanist, sans-serif', ...(open ? { borderColor: 'var(--c-signal)', boxShadow: '0 0 0 2px var(--c-ring)' } : {}) }}
+      style={{ width: '100%', minWidth: 0, contain: 'inline-size', alignItems: 'center', gap: 10, padding: '6px 14px', cursor: 'pointer', textAlign: 'left', font: '600 1rem Urbanist, sans-serif', ...(open ? { borderColor: 'var(--c-signal)', boxShadow: '0 0 0 2px var(--c-ring)' } : {}) }}
     >
       {/* Two lines at most (MultiSelect's names); a single value still ends in an ellipsis. */}
       <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflowWrap: 'anywhere', lineHeight: 1.3, color: empty ? 'var(--c-muted)' : undefined }}>{text}</span>
