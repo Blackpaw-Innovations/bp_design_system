@@ -259,6 +259,8 @@ function documentStyle(accent: string, base = '', paper?: DocumentPaper, inkSave
      border on the closing row so the table ends cleanly rather than
      trailing a line into whatever follows it. */
   table { width: 100%; border-collapse: collapse; border-spacing: 0; font-size: 11.5px; margin-bottom: 4px; }
+  /* A section heading never ends a page: it moves over with its table's header and first row; rows never split. */
+  h2 { break-after: avoid; } thead { display: table-header-group; break-inside: avoid; } tr { break-inside: avoid; }
   th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: ${ink}; background: ${accent}; padding: 9px 10px; } /* allow-raw-color: print output is theme-invariant by design (isolated iframe stylesheet, no access to the app's CSS custom properties) */
   th.right, td.right { text-align: right; }
   td.right { font-family: 'Manrope', 'Google Sans', Arial, sans-serif; font-variant-numeric: tabular-nums; }

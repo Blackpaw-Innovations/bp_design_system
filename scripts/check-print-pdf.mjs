@@ -47,6 +47,8 @@ try {
     return { bottom: f.bottom, height: f.height, reserve, pos: getComputedStyle(document.querySelector('.doc-footer')).position }
   })
   assert.equal(g.pos, 'fixed', 'footer repeats on every printed page')
+  const keep = await page.evaluate(() => [getComputedStyle(document.querySelector('h2')).breakAfter, getComputedStyle(document.querySelector('.page thead')).display])
+  assert.deepEqual(keep, ['avoid', 'table-header-group'], 'a section heading stays with its table, and the table header repeats on every page (v1.56.2)')
   assert.ok(Math.abs(1123 - g.bottom - 52.9) < 1.5, `footer sits on the 14 mm bottom margin (bottom=${g.bottom})`)
   assert.ok(Math.abs(g.reserve - (g.height + 52.9)) < 1.5, `frame reserves footer + margin (${g.reserve} vs ${g.height}+52.9)`)
   console.log('print pdf: ok')
