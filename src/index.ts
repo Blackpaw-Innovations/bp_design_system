@@ -65,6 +65,9 @@ export type { FileUploadProps, UploadItem, UploadState } from './components/File
 export { SignaturePad } from './components/SignaturePad'
 export type { SignaturePadProps, SignatureValue } from './components/SignaturePad'
 export { DangerZone, HoldToConfirm, TypeToConfirmDialog } from './components/Danger'
+// M-Pesa (v1.57.0, engines register row 7): the one pay dialog, gateway-neutral (bp_mpesa_base contract)
+export { PayWithMpesa, normaliseKenyanPhone } from './components/PayWithMpesa'
+export type { PayWithMpesaProps, MpesaPayment, MpesaPayTo } from './components/PayWithMpesa'
 
 // Badges
 export { BadgeMedal } from './components/BadgeMedal'

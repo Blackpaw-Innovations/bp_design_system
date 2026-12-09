@@ -1,0 +1,29 @@
+/*
+ * PayWithMpesa (v1.57.0). Sits on the shared .bp-dialog (phone: the bottom sheet).
+ * Tokens only: Light, Warm and Dark come from the theme. Text is ink, never grey (help lines use .bp-help).
+ * No Safaricom green or logo: success uses the app's --v-pos, failure Haki red.
+ */
+:root .bp-mpesa .bp-dialog-body { gap: 18px; }
+:root .bp-mpesa-sum { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 14px; background: var(--c-sunken); }
+:root .bp-mpesa-figure { font-size: 2rem; line-height: 1.1; font-weight: 800; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+:root .bp-mpesa-for { font-size: var(--fs-meta); font-weight: 600; color: var(--c-ink); }
+:root .bp-mpesa-note { margin: 0; font-size: var(--fs-meta); font-weight: 700; color: var(--c-ink); }
+:root .bp-mpesa-how, :root .bp-mpesa-line { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--c-ink); }
+:root .bp-mpesa-code { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+
+:root .bp-mpesa-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 12px 0 4px; }
+:root .bp-mpesa-big { margin: 4px 0 0; font-size: 1.375rem; font-weight: 800; color: var(--c-ink); }
+:root .bp-mpesa-mark { display: inline-flex; color: var(--c-signal); }
+:root .bp-mpesa-state[data-tone="pos"] .bp-mpesa-mark { color: var(--v-pos, #16865a); }
+:root .bp-mpesa-state[data-tone="crit"] .bp-mpesa-mark { color: var(--c-red); }
+
+/* Waiting: a calm ring that breathes around the phone. */
+:root .bp-mpesa-pulse { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 999px; background: var(--c-selected); color: var(--c-signal-text); }
+:root .bp-mpesa-pulse::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; border: 2px solid var(--c-signal); opacity: 0; animation: bp-mpesa-breathe 2.4s ease-out infinite; }
+@keyframes bp-mpesa-breathe { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.25); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { :root .bp-mpesa-pulse::after { animation: none; opacity: 0.4; } }
+
+:root .bp-mpesa-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9375rem; line-height: 1.5; color: var(--c-ink); }
+
+/* "Already paid? Enter the code": a text link under the form, 44 px tall. */
+:root .bp-mpesa-link { align-self: flex-start; margin-top: -8px; min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 0.9375rem; font-weight: 700; color: var(--c-signal-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
