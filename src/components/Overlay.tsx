@@ -33,7 +33,7 @@ export function useIsPhone() {
 /** Open layers, newest last: Escape closes only the top one (a Select's sheet before the SlideOver it sits in). */
 const escapeStack: symbol[] = []
 
-function useEscape(open: boolean, onClose: () => void) {
+export function useEscape(open: boolean, onClose: () => void) {
   useEffect(() => {
     if (!open) return
     const id = Symbol('layer')
@@ -45,7 +45,7 @@ function useEscape(open: boolean, onClose: () => void) {
 }
 
 /** Returns focus to whatever opened the layer (§14). */
-function useReturnFocus(open: boolean) {
+export function useReturnFocus(open: boolean) {
   const prev = useRef<HTMLElement | null>(null)
   useEffect(() => {
     if (open) prev.current = document.activeElement as HTMLElement
@@ -58,7 +58,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
 /** Keeps keyboard focus inside an open dialog layer (§14, WCAG 2.4.3): on open, focus moves to the layer's heading so
  * screen readers announce it and keyboard users start inside; Tab and Shift+Tab wrap within the layer. Focus that has
  * moved to a layer opened from inside (a Select's popover, a ConfirmDialog, both portalled to <body>) is left alone. */
-function useFocusTrap(ref: RefObject<HTMLElement | null>, open: boolean) {
+export function useFocusTrap(ref: RefObject<HTMLElement | null>, open: boolean) {
   useEffect(() => {
     const layer = ref.current
     if (!open || !layer) return
@@ -81,7 +81,7 @@ function useFocusTrap(ref: RefObject<HTMLElement | null>, open: boolean) {
 }
 
 /** v1.23: while a sheet or panel is open the page behind it does not scroll (it moved under the thumb on phones). */
-function useScrollLock(open: boolean) {
+export function useScrollLock(open: boolean) {
   useEffect(() => {
     if (!open) return
     const root = document.documentElement
