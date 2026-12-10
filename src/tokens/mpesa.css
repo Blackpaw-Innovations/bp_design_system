@@ -4,7 +4,7 @@
  * No Safaricom green or logo: success uses the app's --v-pos, failure Haki red.
  */
 :root .bp-mpesa .bp-dialog-body { gap: 18px; }
-:root .bp-mpesa-sum { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 14px; background: var(--c-sunken); }
+:root .bp-mpesa-sum { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: var(--c-sunken); }
 :root .bp-mpesa-figure { font-size: 2rem; line-height: 1.1; font-weight: 800; color: var(--c-ink); font-variant-numeric: tabular-nums; }
 :root .bp-mpesa-for { font-size: var(--fs-meta); font-weight: 600; color: var(--c-ink); }
 :root .bp-mpesa-note { margin: 0; font-size: var(--fs-meta); font-weight: 700; color: var(--c-ink); }
