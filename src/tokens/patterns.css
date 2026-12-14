@@ -112,6 +112,11 @@
 :root .bp-ledger-row .fs { margin-top: 4px; font-size: var(--fs-meta); font-weight: 700; white-space: nowrap; color: var(--c-ink); }
 :root .bp-ledger-empty { padding: 24px; text-align: center; font-size: 1rem; font-weight: 600; color: var(--c-ink); }
 :root .bp-listledger .bp-table-foot { border-radius: 14px; }
+/* v1.58 group by: a heading per group (name, count, money total at the right), groups never touch */
+:root .bp-ledger-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+:root .bp-ledger-group + .bp-ledger-group { margin-top: 10px; }
+:root .bp-ledger-grouphead { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.0625rem; font-weight: 800; color: var(--c-ink); }
+:root .bp-ledger-grouphead .t { margin-left: auto; font-variant-numeric: tabular-nums; }
 
 /* ── Term bar: the part gone in light blue, today as an orange ring ── */
 :root .bp-term .ends { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-meta); font-weight: 700; color: var(--c-ink); }

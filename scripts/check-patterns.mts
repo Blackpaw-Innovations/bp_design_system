@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { dayWords, formatDayTime, groupByDay, ledgerPage, notShownBelow, termProgress } from '../src/lib/patterns.ts'
+import { amountBand, amountBandOrder, dayWords, formatDayTime, groupByDay, ledgerGroups, ledgerPage, notShownBelow, termProgress } from '../src/lib/patterns.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const read = (f: string) => readFileSync(join(root, f), 'utf8')
@@ -37,6 +37,15 @@ const pay = ledgerPage(rows, { test: (r) => r.kind === 'payment', sortValue: (r)
 assert.equal(pay.total, 8); assert.equal(pay.rows[0].n, 22)
 assert.equal(ledgerPage(rows, { query: 'row 2', searchText: (r) => r.text }).total, 5) // 2, 20, 21, 22, 23
 assert.equal(ledgerPage([], {}).from, 0)
+// v1.58 group by: groups keep row order, first-seen group order unless ordered; amount bands
+const grouped = ledgerGroups(rows.slice(0, 6), (r) => r.kind)
+assert.deepEqual(grouped.map((g) => [g.key, g.rows.length]), [['payment', 2], ['charge', 4]])
+assert.deepEqual(ledgerGroups(rows.slice(0, 6), (r) => r.kind, (a, b) => a.localeCompare(b)).map((g) => g.key), ['charge', 'payment'])
+assert.equal(ledgerGroups([{ k: '' }], (r) => r.k)[0].key, 'None')
+assert.equal(amountBand(10_000), 'Under 50,000')
+assert.equal(amountBand(50_000), '50,000 to 200,000')
+assert.equal(amountBand(2_000_000), '1,000,000 and over')
+assert.deepEqual(['1,000,000 and over', 'Under 50,000', '200,000 to 1,000,000', '50,000 to 200,000'].sort(amountBandOrder()), ['Under 50,000', '50,000 to 200,000', '200,000 to 1,000,000', '1,000,000 and over'])
 const data = read('src/components/Data.tsx')
 assert.match(data, /export function Ledger<T>\([^)]*pageSize = 10[,}]/, 'Ledger must default to 10 rows a page')
 assert.match(data, /Math\.min\(50, /, 'Ledger must cap a page at 50 rows')
