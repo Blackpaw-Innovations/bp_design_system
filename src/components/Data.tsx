@@ -7,8 +7,8 @@ import { Checkbox } from './Form'
 import { useIsPhone, useOutside, usePopover } from './Overlay'
 import { CountBadge } from './StatusChip'
 import { Select } from './Select'
-import { formatDate } from '../lib/format'
-import { ledgerPage, termProgress } from '../lib/patterns'
+import { formatDate, formatMoney } from '../lib/format'
+import { ledgerGroups, ledgerPage, termProgress } from '../lib/patterns'
 
 /**
  * Data pieces (standards §17.8–17.11, §17.15, §17.20; round 2 R4, R6, W2, W5).
@@ -311,6 +311,16 @@ export interface LedgerColumn<T> extends Column<T> {
   sortValue?: (row: T) => string | number | null | undefined
 }
 export interface LedgerView<T> { key: string; label: string; /** Omit for "All". */ test?: (row: T) => boolean }
+/** One "Group by" choice (v1.58, Odoo-style): rows with the same `of` sit under one heading with their count and total. */
+export interface LedgerGroupBy<T> {
+  key: string
+  /** Picker words: "Project", "Client", "Due month", "Amount". */
+  label: string
+  /** The heading a row falls under. */
+  of: (row: T) => string
+  /** Heading order (months oldest first, amount bands smallest first). Default: the order rows appear in. */
+  order?: (a: string, b: string) => number
+}
 export interface LedgerPhoneRow<T> {
   /** Line 1, heavy: the date or name. */
   title: (row: T) => ReactNode
@@ -346,6 +356,14 @@ export interface LedgerProps<T> {
   rowHref?: (row: T) => string
   renderLink?: (props: { href: string; className?: string; children: ReactNode }) => ReactNode
   rowAttention?: (row: T) => boolean
+  /** "Group by" picker (v1.58). Grouped lists show every row (no pages), each group with its count and money total. */
+  groupBy?: LedgerGroupBy<T>[]
+  /** The grouping on first open; none by default. */
+  defaultGroup?: string
+  /** Tick boxes for a batch bar, as on DataTable (v1.58). The header box ticks the rows shown. */
+  selected?: ReadonlySet<string | number>
+  onSelectedChange?: (keys: Set<string | number>) => void
+  selectLabel?: (row: T) => string
 }
 
 const isNumericKind = (kind?: string) => kind === 'money' || kind === 'number' || kind === 'date'
@@ -355,7 +373,7 @@ const isNumericKind = (kind?: string) => kind === 'money' || kind === 'number' |
  * Download), filter chips with counts, sortable headers, 10 rows a page with a pager, and on a phone two-line rows with a
  * sort picker. Search, filter, sort and paging run on the rows given; for very large sets the app pages on the server.
  */
-export function Ledger<T>({ label, rows, rowKey, columns, searchText, searchPlaceholder, views, toolbar, defaultSort, pageSize = 10, phoneRow, empty = 'Nothing matches.', rowHref, renderLink, rowAttention }: LedgerProps<T>) {
+export function Ledger<T>({ label, rows, rowKey, columns, searchText, searchPlaceholder, views, toolbar, defaultSort, pageSize = 10, phoneRow, empty = 'Nothing matches.', rowHref, renderLink, rowAttention, groupBy, defaultGroup, selected, onSelectedChange, selectLabel }: LedgerProps<T>) {
   const phone = useIsPhone()
   const [query, setQuery] = useState('')
   const [view, setView] = useState(views?.[0]?.key ?? '')
@@ -363,7 +381,18 @@ export function Ledger<T>({ label, rows, rowKey, columns, searchText, searchPlac
   const [page, setPage] = useState(1)
   const active = views?.find((v) => v.key === view)
   const sortCol = sort ? columns.find((c) => c.key === sort.key && c.sortValue) : undefined
-  const result = ledgerPage(rows, { query, searchText, test: active?.test, sortValue: sortCol?.sortValue, dir: sort?.dir, page, pageSize: Math.min(50, Math.max(1, pageSize)) })
+  const [group, setGroup] = useState(defaultGroup ?? '')
+  const grouping = groupBy?.find((g) => g.key === group)
+  // Grouped: every matching row, so a group's count and total are the whole group's (Odoo shows groups unpaged too).
+  const result = ledgerPage(rows, { query, searchText, test: active?.test, sortValue: sortCol?.sortValue, dir: sort?.dir, page: grouping ? 1 : page, pageSize: grouping ? Math.max(1, rows.length) : Math.min(50, Math.max(1, pageSize)) })
+  const groups = grouping ? ledgerGroups(result.rows, grouping.of, grouping.order) : null
+  const moneyCol = columns.find((c) => c.kind === 'money' && c.value)
+  const groupTotal = (list: T[]) => moneyCol ? formatMoney(list.reduce((t, r) => t + (Number(moneyCol.value!(r)) || 0), 0), moneyCol.currency?.(list[0])) : null
+  const groupPicker = groupBy?.length ? (
+    <Select label="Group by" value={group} onChange={(v) => { setGroup(v); setPage(1) }}
+      options={[{ value: '', label: 'Group by: none' }, ...groupBy.map((g) => ({ value: g.key, label: 'Group by: ' + g.label }))]} />
+  ) : null
+  const bar = groupPicker || toolbar ? <>{groupPicker}{toolbar}</> : undefined
   const counts = views?.map((v) => ({ key: v.key, label: v.label, count: v.test ? rows.filter(v.test).length : rows.length }))
   const sortBy = (key: string, dir: SortDir) => { setSort({ key, dir }); setPage(1) }
   const sortable = columns.filter((c) => c.sortValue)
@@ -372,8 +401,8 @@ export function Ledger<T>({ label, rows, rowKey, columns, searchText, searchPlac
   return (
     <div className="bp-listledger">
       {searchText
-        ? <FilterBar query={query} onQuery={(q) => { setQuery(q); setPage(1) }} placeholder={searchPlaceholder ?? 'Search ' + label.toLowerCase()} actions={toolbar} />
-        : toolbar && <div className="bp-filterbar">{toolbar}</div>}
+        ? <FilterBar query={query} onQuery={(q) => { setQuery(q); setPage(1) }} placeholder={searchPlaceholder ?? 'Search ' + label.toLowerCase()} actions={bar} />
+        : bar && <div className="bp-filterbar">{bar}</div>}
       {counts && counts.length > 1 && <QuickViews views={counts} value={view} onChange={(k) => { setView(k); setPage(1) }} />}
       {phone && phoneRow ? (
         <>
@@ -383,9 +412,11 @@ export function Ledger<T>({ label, rows, rowKey, columns, searchText, searchPlac
                 ? [{ value: c.key + ':desc', label: c.header + (c.kind === 'date' ? ': newest first' : ': highest first') }, { value: c.key + ':asc', label: c.header + (c.kind === 'date' ? ': oldest first' : ': lowest first') }]
                 : [{ value: c.key + ':asc', label: c.header + ': A to Z' }, { value: c.key + ':desc', label: c.header + ': Z to A' }])} />
           )}
-          {result.rows.length === 0 ? <p className="bp-ledger-empty">{empty}</p> : (
-            <ul className="bp-ledger-list" aria-label={label}>
-              {result.rows.map((r) => {
+          {result.rows.length === 0 ? <p className="bp-ledger-empty">{empty}</p> : (groups ?? [{ key: '', rows: result.rows }]).map((g) => (
+            <section key={g.key} className="bp-ledger-group" aria-label={g.key || label}>
+            {g.key && <GroupHead name={g.key} count={g.rows.length} total={groupTotal(g.rows)} />}
+            <ul className="bp-ledger-list" aria-label={g.key || label}>
+              {g.rows.map((r) => {
                 const body = (
                   <>
                     <span className="l"><span className="t">{phoneRow.title(r)}</span>{phoneRow.sub && <span className="s">{phoneRow.sub(r)}</span>}{phoneRow.meta && <span className="m">{phoneRow.meta(r)}</span>}</span>
@@ -396,17 +427,34 @@ export function Ledger<T>({ label, rows, rowKey, columns, searchText, searchPlac
                 return <li key={rowKey(r)} data-attention={rowAttention?.(r) || undefined}>{href ? link(href, body) : <div className="bp-ledger-row">{body}</div>}</li>
               })}
             </ul>
-          )}
+            </section>
+          ))}
         </>
       ) : (
-        <DataTable label={label} columns={cols} rows={result.rows} rowKey={rowKey} empty={empty} rowHref={rowHref} renderLink={renderLink} rowAttention={rowAttention}
-          renderHeader={(c) => {
-            const lc = columns.find((x) => x.key === c.key)
-            return lc?.sortValue ? <SortHeader label={c.header} active={sort?.key === c.key} dir={sort?.key === c.key ? sort.dir : 'asc'} numeric={isNumericKind(lc.kind)} onSort={(dir) => sortBy(c.key, dir)} /> : c.header
-          }} />
+        (groups && result.rows.length ? groups : [{ key: '', rows: result.rows }]).map((g) => (
+          <section key={g.key} className="bp-ledger-group" aria-label={g.key || label}>
+            {g.key && <GroupHead name={g.key} count={g.rows.length} total={groupTotal(g.rows)} />}
+            <DataTable label={g.key ? label + ': ' + g.key : label} columns={cols} rows={g.rows} rowKey={rowKey} empty={empty} rowHref={rowHref} renderLink={renderLink} rowAttention={rowAttention}
+              selected={selected} onSelectedChange={onSelectedChange} selectLabel={selectLabel}
+              renderHeader={(c) => {
+                const lc = columns.find((x) => x.key === c.key)
+                return lc?.sortValue ? <SortHeader label={c.header} active={sort?.key === c.key} dir={sort?.key === c.key ? sort.dir : 'asc'} numeric={isNumericKind(lc.kind)} onSort={(dir) => sortBy(c.key, dir)} /> : c.header
+              }} />
+          </section>
+        ))
       )}
-      {result.total > 0 && <TableFoot shown={[result.from, result.to]} total={result.total} page={result.page} pages={result.pages} onPage={setPage} />}
+      {result.total > 0 && !groups && <TableFoot shown={[result.from, result.to]} total={result.total} page={result.page} pages={result.pages} onPage={setPage} />}
     </div>
+  )
+}
+
+/** A group's heading in a grouped Ledger: the name, how many, and the group's money total. */
+function GroupHead({ name, count, total }: { name: string; count: number; total: string | null }) {
+  return (
+    <h3 className="bp-ledger-grouphead">
+      <span className="n">{name}</span><CountBadge n={count} />
+      {total && <span className="t">{total}</span>}
+    </h3>
   )
 }
 

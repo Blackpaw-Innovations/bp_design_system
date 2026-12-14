@@ -51,7 +51,7 @@ export type { BannerProps, BannerTone, EmptyStateProps, ErrorStateProps, HakiTip
 export { AppErrorBoundary, OfflineBanner } from './components/Stability'
 export type { AppErrorBoundaryProps, OfflineBannerProps } from './components/Stability'
 export { TableFoot, BulkBar, SortHeader, SelectCell, ColumnFilter, QuickViews, FilterChips, FilterBar, Comparison, SplitBar, CHART_SERIES, Steps, ProgressBar, Avatar, AvatarGroup, PersonRow, Plate, AVATAR_PAIRS, initials, Ledger, TermBar } from './components/Data'
-export type { BulkAction, SortDir, ColumnFilterOption, QuickView, ActiveFilter, FilterButton, Step, StepState, AvatarSize, LedgerProps, LedgerColumn, LedgerView, LedgerPhoneRow } from './components/Data'
+export type { BulkAction, SortDir, ColumnFilterOption, QuickView, ActiveFilter, FilterButton, Step, StepState, AvatarSize, LedgerProps, LedgerColumn, LedgerView, LedgerPhoneRow, LedgerGroupBy } from './components/Data'
 export { Board, MoveToSheet, LaneBoard, laneFor } from './components/Board'
 export type { BoardProps, BoardStage, BoardCard, Lane, LaneCard, LaneTone } from './components/Board'
 export { SettingsCard, SettingsGroup, SettingRow, StatePill, NumberedPills, SaveBar, useSettingsDraft, TextSizeRow, TextSizeControl } from './components/Settings'
@@ -111,8 +111,8 @@ export { Button, ButtonLink, IconButton, ConfirmDialog, PageTitle, DecisionPanel
 export { Journey, RecordPanel, RecordGroup, RecordRow, RecordHead, Quote, NoteCard, WhenCard, Timeline } from './components/Record'
 export type { JourneyStep, RecordSection, RecordPanelProps, ActorKind, WhenItem, TimelineEntry } from './components/Record'
 // Round 3 helpers (v1.46.0, 26 Nov 2026): readable times, day-grouped histories, paged lists, term bars, carousel de-dupe
-export { formatDayTime, dayWords, dayHeading, groupByDay, ledgerPage, termProgress, notShownBelow } from './lib/patterns'
-export type { DayBucket, LedgerQuery, LedgerPage, SortDirection } from './lib/patterns'
+export { formatDayTime, dayWords, dayHeading, groupByDay, ledgerPage, ledgerGroups, amountBand, amountBandOrder, termProgress, notShownBelow } from './lib/patterns'
+export type { DayBucket, LedgerQuery, LedgerPage, LedgerGroup, SortDirection } from './lib/patterns'
 export type { ButtonProps, ButtonLinkProps, ButtonVariant, ButtonSize, IconButtonProps, ConfirmDialogProps, PageTitleProps, DecisionPanelProps, PanelAction, StatGroupProps, StatItem, StatTone, DataTableProps, Column, ColumnKind } from './components/Guarded'
 
 // Home snapshot (2026-10-09, standards §5a)

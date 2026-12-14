@@ -108,6 +108,38 @@ export function ledgerPage<T>(all: T[], q: LedgerQuery<T>): LedgerPage<T> {
   return { rows: slice, total, page, pages, from: total ? start + 1 : 0, to: start + slice.length }
 }
 
+/** One group of a grouped list (v1.58): its name and its rows, in the order given. */
+export interface LedgerGroup<T> { key: string; rows: T[] }
+
+/**
+ * Odoo-style group by (v1.58): split rows (already filtered and sorted) into groups by `of`. Groups come in the order
+ * their first row appears, unless `order` is given (e.g. months oldest first, amount bands smallest first).
+ */
+export function ledgerGroups<T>(rows: T[], of: (row: T) => string, order?: (a: string, b: string) => number): LedgerGroup<T>[] {
+  const map = new Map<string, T[]>()
+  for (const r of rows) {
+    const k = of(r) || 'None'
+    const list = map.get(k)
+    if (list) list.push(r)
+    else map.set(k, [r])
+  }
+  const groups = [...map].map(([key, list]) => ({ key, rows: list }))
+  return order ? groups.sort((a, b) => order(a.key, b.key)) : groups
+}
+
+/** The amount band a figure falls in, for "group by amount" (v1.58). Bounds are the band tops, smallest first. */
+export function amountBand(amount: number, bounds: number[] = [50_000, 200_000, 1_000_000], fmt: (n: number) => string = (n) => n.toLocaleString('en-KE')): string {
+  const i = bounds.findIndex((b) => amount < b)
+  if (i === 0) return `Under ${fmt(bounds[0])}`
+  if (i === -1) return `${fmt(bounds[bounds.length - 1])} and over`
+  return `${fmt(bounds[i - 1])} to ${fmt(bounds[i])}`
+}
+/** Orders amountBand labels smallest first. */
+export function amountBandOrder(bounds: number[] = [50_000, 200_000, 1_000_000]): (a: string, b: string) => number {
+  const rank = (k: string) => { const n = Number((k.match(/[\d,]+/)?.[0] ?? '0').replace(/,/g, '')); return k.startsWith('Under') ? -1 : k.endsWith('over') ? bounds.length + 1 : bounds.indexOf(n) }
+  return (a, b) => rank(a) - rank(b)
+}
+
 /** Where today sits between two dates: 0–1, plus the days gone and left. Before the start is 0, after the end is 1. */
 export function termProgress(start: Date | string, end: Date | string, today: Date | string = new Date()): { fraction: number; daysGone: number; daysLeft: number } {
   const s = toLocalDate(start), e = toLocalDate(end), t = toLocalDate(today)
