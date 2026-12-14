@@ -389,7 +389,7 @@ export function Ledger<T>({ label, rows, rowKey, columns, searchText, searchPlac
   const moneyCol = columns.find((c) => c.kind === 'money' && c.value)
   const groupTotal = (list: T[]) => moneyCol ? formatMoney(list.reduce((t, r) => t + (Number(moneyCol.value!(r)) || 0), 0), moneyCol.currency?.(list[0])) : null
   const groupPicker = groupBy?.length ? (
-    <Select label="Group by" value={group} onChange={(v) => { setGroup(v); setPage(1) }}
+    <Select className="bp-ledger-groupby" label="Group by" value={group} onChange={(v) => { setGroup(v); setPage(1) }}
       options={[{ value: '', label: 'Group by: none' }, ...groupBy.map((g) => ({ value: g.key, label: 'Group by: ' + g.label }))]} />
   ) : null
   const bar = groupPicker || toolbar ? <>{groupPicker}{toolbar}</> : undefined
