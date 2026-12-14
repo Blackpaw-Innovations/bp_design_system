@@ -124,6 +124,8 @@ html:root[data-text-size="larger"] { font-size: 130%; }
           .bp-page-header .bp-title-context, .bp-confirm p, .bp-stat .note, .bp-pk-slip dt > .sub):not([data-print-document] *) {
   color: var(--g-ink);
 }
+/* v1.58.2: except on a picked choice card, which is navy: its help line stays white (it read dark on navy). */
+:root .bp-card-choice[aria-checked="true"] .bp-choice-sub:not([data-print-document] *) { color: #fff; }
 :root :is(.t-caption, .t-body-sm, .c-kpi .kpi-insight, .p-row .sub, .slide-over .dh .sub, .bdg-ring-num small, .bdg-medal-label, .toast .toast-detail, .haki-tip .ht-title, .haki-tip .ht-body,
           .gp-day .dsplit, .gp-pr-row .delta, .gp-bubble-time, .gt-barlabels, .rail-label):not([data-print-document] *) {
   font-size: max(var(--g-fs-min), 1em);
