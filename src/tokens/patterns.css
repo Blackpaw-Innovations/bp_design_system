@@ -114,7 +114,7 @@
 :root .bp-listledger .bp-table-foot { border-radius: 14px; }
 /* v1.58 group by: a heading per group (name, count, money total at the right), groups never touch */
 :root .bp-ledger-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-:root .bp-ledger-group + .bp-ledger-group { margin-top: 10px; }
+:root .bp-ledger-group + .bp-ledger-group { margin-top: 12px; } /* groups never touch: 12px floor */
 :root .bp-ledger-groupby { flex: 0 0 auto; min-width: 13.5rem; } /* v1.58.1: in the search bar it shrank to an empty box */
 :root .bp-ledger-grouphead { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.0625rem; font-weight: 800; color: var(--c-ink); }
 :root .bp-ledger-grouphead .t { margin-left: auto; font-variant-numeric: tabular-nums; }
