@@ -175,7 +175,7 @@ export function InlineError({ children, action }: { children: ReactNode; action?
     <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'var(--v-crit-tint)', fontSize: '0.9375rem', color: 'var(--c-ink)' }}>
       <AlertCircle size={16} style={{ color: 'var(--v-crit)', flex: 'none' }} aria-hidden="true" />
       <span style={{ flex: 1 }}>{children}</span>
-      {action && <button type="button" onClick={action.onClick} style={{ border: 0, background: 'transparent', minHeight: 44, font: '800 15px Urbanist, sans-serif', color: 'var(--c-signal-text)', cursor: 'pointer' }}>{action.label}</button>}
+      {action && <button type="button" onClick={action.onClick} style={{ border: 0, background: 'transparent', minHeight: 44, font: '800 0.9375rem Urbanist, sans-serif', color: 'var(--c-signal-text)', cursor: 'pointer' }}>{action.label}</button>}
     </div>
   )
 }
@@ -228,7 +228,7 @@ export function HakiTip({ mascotSrc, placement = 'inline', title, children, acti
     <div className={cn('haki-tip', className)} style={{ background: 'var(--c-navy)', color: '#fff', borderRadius: 18, padding: '16px 8px 16px 16px', display: 'flex', gap: 14, alignItems: 'center' }}>
       <img src={mascotSrc} alt="" width={72} height={72} />
       <div style={{ flex: 1 }}>{title && <p style={{ margin: 0, fontSize: '0.9375rem', fontWeight: 700 }}>{title}</p>}<div style={{ fontSize: '1.0625rem', fontWeight: 800, lineHeight: 1.4 }}>{children}</div></div>
-      {action && <button type="button" onClick={action.onClick} style={{ minHeight: 44, padding: '0 16px', borderRadius: 999, border: 0, background: '#fff', color: 'var(--c-navy)', font: '800 15px Urbanist, sans-serif', cursor: 'pointer' }}>{action.label}</button>}
+      {action && <button type="button" onClick={action.onClick} style={{ minHeight: 44, padding: '0 16px', borderRadius: 999, border: 0, background: '#fff', color: 'var(--c-navy)', font: '800 0.9375rem Urbanist, sans-serif', cursor: 'pointer' }}>{action.label}</button>}
       <button type="button" className="bp-icon-btn" aria-label="Dismiss" onClick={onDismiss} style={{ color: '#fff' }}><X size={18} /></button>
     </div>
   )
